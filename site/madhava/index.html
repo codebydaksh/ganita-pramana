@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madhava's Pi Race</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a race with real stakes
+   IDEA a race track: four runners (bare series, and Madhava's three corrections) chasing the digits of pi
+   PICTURE a chart of correct decimal places against number of terms, one line per runner, live with a slider
+   COLOUR leaf gold ground (series), soot ink, vermilion for Madhava's best correction
+   TYPE Tiro Devanagari Sanskrit + Hanken Grotesk
+   LAYOUT title, slider and chart full width; estimates beside; verse; Lean; sources */
+:root{color-scheme:light dark;--bg:light-dark(#f6ecd2,#17120a);--leaf:light-dark(#dcb766,#3a2c12);--ink:light-dark(#1d1408,#f3e6c4);--soft:light-dark(#5b4a2c,#c8b48a);--red:light-dark(#c2301a,#ff7a5c);--card:light-dark(#fffaf0,#211a0e);--rule:light-dark(#d9c79c,#3d311b);--c0:light-dark(#8a7a5a,#8f7f60);--c1:light-dark(#3f6ea8,#7fb0ef);--c2:light-dark(#1f7a4a,#7fd3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.dv{font-family:"Tiro Devanagari Sanskrit",serif}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:26px;line-height:1.15;margin:0 0 12px}
+a{color:var(--red)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--leaf)}.crumb{font-size:14px;color:var(--soft);margin-bottom:10px}.crumb a{color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;margin-top:18px}@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.fig{position:relative;height:340px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}.ctl input[type=range]{flex:1 1 220px;accent-color:var(--red);min-height:44px}
+.n{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;min-width:4.5em}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--rule)}
+.row b{font-weight:500}.row .d{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.row .v{grid-column:1/-1;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+.ok{color:var(--ink);font-weight:700}.bad{color:var(--soft)}
+.sw{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+</style>
+<header class="band top"><div class="wrap">
+ <div class="crumb"><a href="../">Ganita Pramana</a> / Module 5 of 10</div>
+ <h1>Madhava's race to pi</h1>
+ <p style="max-width:66ch;margin:0">Around 1400 Madhava of Sangamagrama knew that π/4 = 1 − 1/3 + 1/5 − … , a series Gregory and Leibniz found again in the 1670s. On its own it crawls: after n terms the error is about 1/n. Madhava's trick was a correction added at the point where you stop (antya-saṃskāra). Drag the slider and watch the four runners.</p>
+ <div class="grid">
+  <div class="panel">
+   <div class="ctl"><label for="n">Terms</label><input id="n" type="range" min="1" max="60" value="20"><span class="n" id="nv">20</span></div>
+   <div class="fig"><svg id="chart" role="img" aria-label="Correct decimal places of pi against number of terms, for the bare series and Madhava's three corrections"></svg></div>
+  </div>
+  <div class="panel" aria-live="polite" id="est"></div>
+ </div>
+</div></header>
+
+<style>.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.verse{font-size:clamp(19px,2.4vw,23px);line-height:1.6;margin:0}.src li{margin-bottom:10px}
+.tbl{border-collapse:collapse;width:100%}.tbl td,.tbl th{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left}.tbl td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;font-size:14px;overflow-x:auto}</style>
+<section class="band"><div class="wrap two">
+ <div>
+  <h2>Mathematical rules (Yuktidīpikā 2.271-274, 2.295-296)</h2>
+  <p>Multiply the diameter by four. Alternately subtract and add four times the diameter divided by 3, 5, 7 and so on. Where you stop, take the next even number and halve it: that is the multiplier, and its square plus one is the divisor. Four times the diameter, times the multiplier, over the divisor, is added or subtracted as the next term would have been. The result is accurate, and with more terms very accurate. <span style="color:var(--soft);font-size:14px">(Mathematical summary; reference: K. V. Śarmā's edition, 1977, p. 101. Full verse text omitted.)</span></p>
+  <p>A still finer correction. At the end, half the even number, squared, plus one, is the multiplier. The same, times four, plus one, multiplied by half the even number, is the divisor. That is the third correction, (n² + 1)/(n(4n² + 5)). <span style="color:var(--soft);font-size:14px">(Mathematical summary; Śarmā 1977, p. 103. Editorial variants not reproduced.)</span></p>
+ </div>
+ <div>
+  <h2>The three corrections</h2>
+  <p>After n terms, π/4 ≈ 1 − 1/3 + … ± 1/(2n−1) ± F(n), with the sign the next term would have.</p>
+  <table class="tbl"><thead><tr><th>Correction</th><th>F(n)</th><th>Error shrinks like</th></tr></thead><tbody>
+   <tr><td>None</td><td>0</td><td class="r">1/n</td></tr>
+   <tr><td>First</td><td>1/(4n)</td><td class="r">1/n³</td></tr>
+   <tr><td>Second (these verses)</td><td>n/(4n²+1)</td><td class="r">1/n⁵</td></tr>
+   <tr><td>Third</td><td>(n²+1)/(n(4n²+5))</td><td class="r">1/n⁷</td></tr>
+  </tbody></table>
+ </div>
+</div></section>
+
+<section class="band" style="background:var(--leaf)"><div class="wrap two">
+ <div>
+  <h2>Proved in Lean 4</h2>
+  <p>File <code>lean/GanitaPramana/Madhava.lean</code>, using Mathlib. Write p = 2n + 1. Successive corrected estimates differ by exactly:</p>
+  <ul class="src">
+   <li><code>step_F1</code>: 1/(p³ − p) for the first correction</li>
+   <li><code>step_F2</code>: 4/(p⁵ + 4p) for the second</li>
+   <li><code>step_F3</code>: 36/(p⁷ + 7p⁵ + 28p³ − 36p) for the third</li>
+   <li><code>M_step</code>: how a step of the corrected estimate splits into the next term and the two corrections</li>
+  </ul>
+  <p>That is why the runners pull away: each correction cancels two more powers of n. All three match the error terms (sthaulya) in Krishnachandran 2024, eqs. 21, 29 and 35. Not yet proved: that the estimates converge to π/4 itself, which needs Mathlib's Leibniz series. That is the next target.</p>
+ </div>
+ <div>
+  <h2>Sources</h2>
+  <ul class="src">
+   <li>V. N. Krishnachandran, "On Mādhava and his correction terms for the Mādhava-Leibniz series for π", <a href="https://arxiv.org/abs/2405.11134">arXiv:2405.11134</a>. Verses, translation, the three corrections.</li>
+   <li>V. N. Krishnachandran, "Saṃgamagrāma Mādhava: An Updated Biography", <a href="https://arxiv.org/abs/2408.12096">arXiv:2408.12096</a>. Modern form of F1, F2, F3.</li>
+   <li>K. Ramasubramanian, "The history and historiography of the discovery of calculus in India", ICM 2022. <a href="https://ems.press/content/book-chapter-files/33358">Chapter</a>.</li>
+   <li>K. V. Sarma (ed.), Tantrasaṅgraha with Yuktidīpikā and Laghuvivṛti, 1977 (printed edition, for checking).</li>
+  </ul>
+<pre><code>node --test tests/*.test.mjs
+cd lean && lake exe cache get && lake build</code></pre>
+ </div>
+</div></section>
+<footer class="band" style="border-top:1px solid var(--rule);font-size:14px;color:var(--soft)"><div class="wrap">Ganita Pramana by codebydaksh. Original code MIT; original text CC BY 4.0. Third-party materials retain their applicable rights.</div></footer>
+
+<script type="module">
+import { piEstimate, toDecimal, correctDecimals, PI_DIGITS } from '../engine/madhava.js';
+{
+const $ = (id) => document.getElementById(id);
+const R = [
+  { k: 'none', name: 'Series alone (Gregory, Leibniz 1670s)', col: 'var(--c0)' },
+  { k: 'F1', name: 'Madhava, first correction', col: 'var(--c1)' },
+  { k: 'F2', name: 'Madhava, second correction', col: 'var(--c2)' },
+  { k: 'F3', name: 'Madhava, third correction', col: 'var(--red)' },
+];
+const MAXN = 60;
+const data = R.map((r) => Array.from({ length: MAXN }, (_, i) => correctDecimals(piEstimate(i + 1, r.k))));
+const svg = $('chart');
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const n = +$('n').value, L = 34, B = 30, T = 12, Rm = 12;
+  const ymax = Math.max(...data.map((d) => d[MAXN - 1])) + 1;
+  const X = (i) => L + (i - 1) / (MAXN - 1) * (W - L - Rm), Y = (v) => H - B - v / ymax * (H - B - T);
+  let s = '';
+  for (let v = 0; v <= ymax; v += 5) s += `<line x1="${L}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="var(--soft)">${v}</text>`;
+  for (const t of W < 520 ? [1, 30, 60] : [1, 10, 20, 30, 40, 50, 60]) s += `<text x="${X(t)}" y="${H - 8}" text-anchor="middle" font-size="13" fill="var(--soft)">${t}</text>`;
+  s += `<text x="${L}" y="${T + 2}" font-size="13" fill="var(--soft)">correct decimals</text>`;
+  data.forEach((d, j) => { s += `<polyline fill="none" stroke="${R[j].col}" stroke-width="${j === 3 ? 3.5 : 2.5}" points="${d.map((v, i) => `${X(i + 1)},${Y(v)}`).join(' ')}"/>`; });
+  s += `<line x1="${X(n)}" x2="${X(n)}" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="4 4"/>`;
+  data.forEach((d, j) => { s += `<circle cx="${X(n)}" cy="${Y(d[n - 1])}" r="5" fill="${R[j].col}" stroke="var(--card)" stroke-width="2"/>`; });
+  svg.innerHTML = s;
+}
+function render() {
+  const n = +$('n').value; $('nv').textContent = n;
+  const pi = PI_DIGITS.slice(0, 22);
+  $('est').innerHTML = `<div style="color:var(--soft);font-size:14px">π = ${pi}…</div>` + R.map((r, j) => {
+    const v = toDecimal(piEstimate(n, r.k), 20), d = data[j][n - 1];
+    const okPart = v.slice(0, 2 + d), rest = v.slice(2 + d);
+    return `<div class="row"><span class="sw" style="background:${r.col}"></span><b>${r.name}</b><span class="d">${d}</span><span class="v"><span class="ok">${okPart}</span><span class="bad">${rest}</span></span></div>`;
+  }).join('') + `<p style="font-size:14px;color:var(--soft);margin:10px 0 0">Big number: correct decimal places. Bold digits are right.</p>`;
+  draw();
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+$('n').addEventListener('input', render);
+render();
+}
+</script>
+</body>
+</html>

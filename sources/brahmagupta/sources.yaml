@@ -1,0 +1,84 @@
+# Module 2: Brahmagupta's rules for positives (dhana), negatives (rna) and zero (kha / sunya)
+# Brahmasphutasiddhanta (628 CE), chapter 18 (kuttakadhyaya), verses 30-35.
+
+bibliography:
+  dvivedi1902:
+    cite: >-
+      Brahmasphuta-siddhanta of Brahmagupta, ed. with commentary by Sudhakara Dvivedi,
+      Benares, 1902. Verses 18.30-35, pp. 309-310.
+    used_for: recorded source of the Devanagari readings below (transcription review remains pending)
+  colebrooke1817:
+    cite: >-
+      H. T. Colebrooke, Algebra, with Arithmetic and Mensuration, from the Sanscrit of
+      Brahmegupta and Bhascara, London: John Murray, 1817. Chapter XVIII. Public domain.
+    url: https://archive.org/details/algebrawitharith00brahuoft
+    used_for: public-domain English translation
+  ramasubramanian_srinivas:
+    cite: >-
+      K. Ramasubramanian and M. D. Srinivas, "Development of Calculus in India", section 2.2
+      (Mathematics of zero in Brahmasphuta-siddhanta), citing Dvivedi 1902.
+    url: https://www.ms.uky.edu/~sohum/ma330/files/india_calculus.pdf
+    used_for: content of 18.30-35 incl. 0/0 = 0, a/0 called "taccheda"; subtraction from zero
+  gretil_hayashi:
+    cite: >-
+      Brahmagupta, Brahmasphutasiddhanta, chapters 12 and 18, electronic text input by Takao
+      Hayashi (1993), based on S. Dvivedin's edition, Benares 1902. GRETIL, Goettingen.
+    url: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_brahmagupta-brAhmasphuTasiddhAnta.htm
+    used_for: bibliographic cross-check only; electronic transcription not reproduced
+    license: CC-BY-NC-SA-4.0
+  scan_dvivedi1902:
+    cite: Digital Library of India scan of Dvivedi 1902 (465 pages)
+    url: https://archive.org/details/in.ernet.dli.2015.312393
+    used_for: visual check of pp. 309-310 (recorded 2026-12-05)
+  bijapallava_study:
+    cite: >-
+      "The conception of negative numbers: A study of Krsna Daivajna's Bijapallava"
+      (quotes Brahmasphutasiddhanta 18.30-35 in IAST).
+    url: https://www.researchgate.net/publication/385335418
+    used_for: IAST text of 18.30 (first half), 18.32 (second half), 18.33, 18.34, 18.35 (second half)
+
+verses:
+  # Devanagari readings recorded against Dvivedi 1902, pp. 309-310.
+  # The GRETIL IAST transcription is not distributed in this release.
+  # English rule summaries are mathematical descriptions; independent language review is pending.
+  "18.30":
+    devanagari_dvivedi1902: "धनयोर्धनमृणमृणयोर्धनर्णयोरन्तरं समैक्यं खम्। ऋणमैक्यं च धनमृणधनशून्ययोः शून्ययोः शून्यम्॥ ३०॥"
+    colebrooke: Cb.31
+    rule: |
+      pos + pos = pos; neg + neg = neg; pos + neg = their difference; equal ones give zero (kha).
+      neg + 0 = neg; pos + 0 = pos; 0 + 0 = 0.
+  "18.31":
+    devanagari_dvivedi1902: "ऊनमधिकाद्विशोध्यं धनं धनादृणमृणादधिकमूनात्। व्यस्तं तदन्तरं स्यादृणं धनं धनमृणं भवति॥ ३१॥"
+    colebrooke: Cb.32
+    rule: |
+      The lesser is taken from the greater, positive from positive, negative from negative.
+      If the greater is taken from the lesser, the difference is reversed: negative becomes
+      positive and positive becomes negative.
+  "18.32":
+    devanagari_dvivedi1902: "शून्यविहीनमृणमृणं धनं धनं भवति शून्यमाकाशम्। शोध्यं यदा धनमृणादृणं धनाद्वा तदा क्षेप्यम्॥ ३२॥"
+    colebrooke: Cb.33
+    rule: |
+      neg - 0 = neg; pos - 0 = pos; 0 - 0 = 0. When a positive is subtracted from a negative,
+      or a negative from a positive, it is added. (0 - neg = pos, 0 - pos = neg: ramasubramanian_srinivas.)
+  "18.33":
+    devanagari_dvivedi1902: "ऋणमृणधनयोर्घातो धनमृणयोर्धनवधो धनं भवति। शून्यर्णयोः खधनयोः खशून्ययोर्वा वधः शून्यम्॥ ३३॥"
+    colebrooke: Cb.34
+    rule: neg x pos = neg; neg x neg = pos; pos x pos = pos; 0 x neg = 0 x pos = 0 x 0 = 0.
+  "18.34":
+    devanagari_dvivedi1902: "धनभक्तं धनमृणहृतमृणं धनं भवति खं खभक्तं खम्। भक्तमृणेन धनमृणं धनेन हृतमृणमृणं भवति॥ ३४॥"
+    colebrooke: "Cb.35 (printed (35) in Dvivedi 1902; GRETIL has a typo Cb.34)"
+    rule: pos / pos = pos; neg / neg = pos; 0 / 0 = 0; pos / neg = neg; neg / pos = neg.
+  "18.35":
+    devanagari_dvivedi1902: "खोद्धृतमृणं धनं वा तच्छेदं खमृणधनविभक्तं वा। ऋणधनयोर्वर्गः स्वं खं खस्य पदं कृतिर्यत् तत्॥ ३५॥"
+    colebrooke: Cb.36
+    rule: |
+      A negative or positive divided by zero has zero as its divisor ("tac-chedam"); so has zero
+      divided by a negative or positive [it has that as divisor]. The square of a negative or a
+      positive is positive (svam); of zero, zero. That of which it is the square is its root.
+
+interpretation_choices:
+  - 18.30 says only "their difference" for pos + neg; we give it the sign of the larger magnitude,
+    as all commentators and translators do. This is stated on the page.
+  - 18.35 leaves a/0 as a formal fraction. We model it as a separate "taccheda" value, not a number.
+  - Bhaskara II (Bijaganita, c. 1150) later calls a/0 "khahara" and describes it as infinite; that is
+    a later development and is not part of this module's rule set.

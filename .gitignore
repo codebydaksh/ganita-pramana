@@ -1,0 +1,56 @@
+lean/.lake/
+node_modules/
+.DS_Store
+
+# Lean build output
+/lean/.lake/
+/lean/offline-build/
+*.olean
+*.ilean
+*.trace
+# Private research and development files
+/Audit*.lean
+/lean/*.lean
+!/lean/GanitaPramana.lean
+*.log
+*.bak
+*.tmp
+*.old
+# Third-party source material
+sources/**/scans/
+*.pdf
+*.djvu
+*.epub
+# Archives
+*.zip
+*.7z
+*.rar
+*.tar.gz
+# Dependencies and caches
+__pycache__/
+*.pyc
+.pytest_cache/
+# Privacy and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.vscode/
+.idea/
+# Operating system files
+Thumbs.db
+Desktop.ini
+
+# Private research handoff
+/docs/HANDOFF.md
+
+# Local LaTeX build products and private verification output
+*.aux
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+/lean/audit.txt
+/EVIDENCE-*.txt

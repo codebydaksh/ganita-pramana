@@ -1,0 +1,109 @@
+# Module 1: Katapayadi
+# Every verse used in code or tests is listed here with its source.
+# "expected" values are what the source states; tests check the engine reproduces them.
+
+bibliography:
+  sarma2012:
+    cite: >-
+      Sreeramula Rajeswara Sarma, "The Katapayadi system of numerical notation and its
+      spread outside Kerala", Revue d'Histoire des Mathematiques 18 (2012), 37-66.
+    url: https://www.numdam.org/item/10.24033/rhm.167.pdf
+    used_for: rule table, two genuine variants, examples naTanara, raghavaya, Narayaniyam date
+  sarma2001:
+    cite: >-
+      K. V. Sarma, "Sadratnamala of Sankara Varman", Indian Journal of History of Science
+      36 (3-4, Supplement) (2001), 1-58.
+    used_for: critical edition and translation of the Sadratnamala (rule verse, pi verse)
+  krishnachandran2024:
+    cite: >-
+      V. N. Krishnachandran, "On Sankara Varman's (correct) and Madhava's (incorrect) values
+      for the circumferences of circles", arXiv:2405.11144 (2024).
+    url: https://arxiv.org/abs/2405.11144
+    used_for: Devanagari text of Sadratnamala 4.2 (pi verse)
+  wiki_katapayadi:
+    cite: Wikipedia, "Katapayadi system" (accessed 2026-12-05)
+    url: https://en.wikipedia.org/wiki/Katapayadi_system
+    used_for: Melakarta raga examples and the Simhendramadhyamam exception (secondary source)
+
+rule_verse:
+  source: Sadratnamala (Sankara Varman, 1819); Sarma 2012 cites it as 3.3; edition sarma2001
+  devanagari: "नञावचश्च शून्यानि संख्याः कटपयादयः। मिश्रे तूपान्त्यहल् संख्या न च चिन्त्यो हलस्वरः॥"
+  iast: "nañāvacaś ca śūnyāni saṃkhyāḥ kaṭapayādayaḥ | miśre tūpāntyahal saṃkhyā na ca cintyo halasvaraḥ"
+  translation_ours: >-
+    na, ña and the vowels (standing alone) are zeros. The consonants beginning with ka, ṭa,
+    pa and ya are the digits (1 to 9). In a conjunct, the consonant just before the vowel
+    gives the digit. A consonant without a vowel is not to be counted.
+  direction: >-
+    Digits are read from right to left: the first syllable is the units digit
+    ("aṅkānāṃ vāmato gatiḥ", Sarma 2012, p. 40 n. 6).
+
+table:
+  # Sarma 2012 p. 39-40; anonymous verse "kādi nava, ṭādi nava, pādi pañca, yādy aṣṭau"
+  "1": [ka, ṭa, pa, ya]
+  "2": [kha, ṭha, pha, ra]
+  "3": [ga, ḍa, ba, la]
+  "4": [gha, ḍha, bha, va]
+  "5": [ṅa, ṇa, ma, śa]
+  "6": [ca, ta, ṣa]
+  "7": [cha, tha, sa]
+  "8": [ja, da, ha]
+  "9": [jha, dha]
+  "0": [ña, na, "independent vowels"]
+  open_points:
+    - ḷa (Dravidian retroflex lateral) is outside the classical ya-group of eight. Its value in
+      Malayalam usage needs confirming against Sarma 2012 p. 43 (Sarma 1972) before we assign one.
+      The engine reports ḷa as "unassigned" instead of guessing.
+    - kṣa is treated as the conjunct k+ṣ (digit from ṣ = 6) by the conjunct rule. Sarma 2012 does
+      not discuss kṣa; flagged in the UI.
+
+variants:
+  standard: Sadratnamala system, right to left, last consonant of a conjunct counts (implemented)
+  aryabhata_ii: >-
+    Mahasiddhanta 1.2 (Aryabhata II): vowels carry no value, every member of a conjunct counts,
+    read left to right (Sarma 2012, pp. 49-50). Implemented as an option.
+
+examples:
+  - id: pi_sadratnamala
+    source: Sadratnamala 4.2 (text from krishnachandran2024; edition sarma2001)
+    devanagari: "भद्राम्बुधिसिद्धजन्मगणितश्रद्धा स्म यद् भूपगीः"
+    iast: "bhadrāmbudhisiddhajanmagaṇitaśraddhā sma yad bhūpagīḥ"
+    meaning: circumference of a circle of diameter 10^17 (one parārdha)
+    expected: "314159265358979324"
+    note: pi * 10^17 = 314159265358979323.84..., so the last digit is correctly rounded.
+  - id: narayaniyam_date
+    source: Narayaniyam, closing phrase; decoded value from Sarma 2012 p. 40 n. 8
+    iast: "āyurārogyasaukhyam"
+    devanagari: "आयुरारोग्यसौख्यम्"
+    expected: "1712210"
+    meaning: Kali day count, corresponding to 8 December 1586 (Sarma 2012)
+  - id: year_2010
+    source: Sarma 2012 p. 40
+    iast: "naṭanara"
+    devanagari: "नटनर"
+    expected: "2010"
+  - id: raghavaya
+    source: Vijayanagara inscription, Sarma 2012 p. 47
+    iast: "rāghavāya"
+    devanagari: "राघवाय"
+    expected: "1442"
+  - id: aryabhata2_mars
+    source: Mahasiddhanta 2.7 (Aryabhata II), Sarma 2012 p. 49 n. 30
+    iast: "mathathamagagalabhananuna"
+    variant: aryabhata_ii
+    expected: "57753334000"
+    meaning: revolutions of Mars in a kalpa
+
+melakarta:
+  # Rule: decode the first two syllables of the raga name, right to left, gives the mela number.
+  source: wiki_katapayadi (secondary); verify against a primary Carnatic source before release
+  examples:
+    - {name: "dhīraśaṅkarābharaṇam", first_two: "dhīra", expected: 29}
+    - {name: "mecakalyāṇi", first_two: "meca", expected: 65}
+    - {name: "māyāmāḷavagauḷa", first_two: "māyā", expected: 15}
+    - {name: "kharaharapriyā", first_two: "khara", expected: 22}
+    - {name: "hanumatoḍi", first_two: "hanu", expected: 8}
+  exceptions:
+    - name: "siṃhendramadhyamam"
+      strict_rule_gives: 87
+      tradition_gives: 57
+      note: the anusvara of "siṃ" is read as "ma" (5) in this name; documented exception

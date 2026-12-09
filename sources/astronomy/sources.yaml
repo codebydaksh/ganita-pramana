@@ -1,0 +1,88 @@
+# Module 7: astronomy core
+
+bibliography:
+  burgess1860:
+    cite: >-
+      E. Burgess (tr., with W. D. Whitney), "Translation of the Surya-Siddhanta, a text-book of Hindu
+      astronomy", Journal of the American Oriental Society 6 (1860).
+    url: https://archive.org/details/jstor-592174
+    used_for: revolution numbers (1.29-34), civil days (1.37), asterism risings (1.34), elapsed time to Kali (1.45-47), the epoch
+  sastri1861:
+    cite: Bapu Deva Sastri (tr.), The Surya Siddhanta and the Siddhanta Siromani, 1861.
+    url: https://en.wikisource.org/wiki/Page:English_translation_of_the_Surya_Siddhanta_and_the_Siddhanta_Siromani_by_Sastri,_1861.djvu/16
+    used_for: second translation agreeing on 7,022,376 / 146,568 / 1,577,917,828 / 1,603,000,080
+  khandakhadyaka_variant:
+    cite: The Surya Siddhanta (DLI scan 2015.92923), comparison table
+    url: https://archive.org/details/in.ernet.dli.2015.92923
+    used_for: Khandakhadyaka and Varahamihira's old SS with 1,577,917,800 civil days; Mercury 17,937,000
+  jpl_approx:
+    cite: JPL Solar System Dynamics, Approximate Positions of the Planets, Tables 2a and 2b (3000 BC - 3000 AD)
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    used_for: Keplerian elements and rates; stated errors
+  horizons:
+    cite: JPL Horizons, DE441
+    url: https://ssd.jpl.nasa.gov/horizons/
+    used_for: reference positions and TDB-UT (horizons.yaml)
+  meeus1998:
+    cite: J. Meeus, Astronomical Algorithms, 2nd ed., Willmann-Bell, 1998
+    used_for: calendar (ch. 7), precession (ch. 21), nutation (ch. 22), Moon (ch. 47, 59 longitude and 20+6 latitude terms)
+  espenak_meeus2006:
+    cite: F. Espenak and J. Meeus, Five Millennium Canon of Solar Eclipses, NASA/TP-2006-214141
+    url: https://eclipse.gsfc.nasa.gov/SEcat5/deltatpoly.html
+    used_for: Delta T polynomials
+  crc1955:
+    cite: Report of the Calendar Reform Committee, CSIR, New Delhi, 1955
+    url: https://archive.org/details/HistoryOfCalendarPanchangaCommittee
+    used_for: Lahiri zero point, true tropical longitude 23d15'00" on 1956 March 21, 0h UT
+    secondary: https://www.cambridge.org/core/journals/symposium-international-astronomical-union/article/effect-of-the-new-equinox-definition-on-the-zeropoint-of-longitude-of-the-indian-calendar/93E5CF48518F9C350FB67FFC82E27187
+  aryabhatiya:
+    cite: Aryabhatiya 3.10 (Kalakriya), 3600 years of Kali elapsed at the author's age 23
+    used_for: test that 3600 SS years from the epoch fall in 499 CE
+    edition: K. S. Shukla with K. V. Sarma, Aryabhatiya of Aryabhata, INSA, New Delhi, 1976, printed p. 95 (page image checked 2026-12-06)
+    editors_note: 3600 years = 1577917500 x 3600 / 4320000 = 1314931.25 days; mean noon at Ujjayini, Sunday 21 March 499 AD; born 21 March 476 AD.
+    cross_check: W. E. Clark, The Aryabhatiya of Aryabhata, Chicago 1930 (historical comparison).
+
+views_on_kali_epoch:
+  traditional:
+    claim: Kali Yuga began at midnight (Ujjain) 17/18 Feb 3102 BCE (Julian)
+    sources: [burgess1860]
+
+# Read 2026-12-06 from Burgess 1860 (archive.org full text, fetched), for module 8.
+ss_apsides_nodes_kalpa:   # SS 1.41-44, revolutions in a kalpa (1000 Mahayugas); nodes retrograde
+  apsis: {sun: 387, mars: 204, mercury: 368, jupiter: 900, venus: 535, saturn: 39}
+  node: {mars: 214, mercury: 488, jupiter: 174, venus: 903, saturn: 662}
+  check: >-
+    Counting from the end of creation (452.75 Mahayugas before Kali = 0.45275 kalpa), the Sun's apsis at the
+    Kali epoch comes out 77.1 deg and Mercury's 220.3 deg, matching the published values (Sun ~77 deg;
+    Mercury 220 deg in Khandakhadyaka / SS). Counting from the start of the kalpa does not match.
+ss_epicycles:   # SS 2.34-37, degrees; [even quadrant, odd quadrant]
+  manda: {sun: [14, 13.6667], moon: [32, 31.6667], mars: [75, 72], mercury: [30, 28], jupiter: [33, 32], venus: [12, 11], saturn: [49, 48]}
+  sighra: {mars: [235, 232], mercury: [133, 132], jupiter: [70, 72], venus: [262, 260], saturn: [39, 40]}
+  rule_2_38: >-
+    True epicycle = even value +/- (difference between even and odd values) x base-sine / radius.
+ss_prime_meridian: >-
+  SS 1.62: the meridian through Lanka and Meru passes through Rohitaka and Avanti (Ujjayini). The code uses
+  Ujjain's modern longitude (about 75 deg 46-47' E) for that meridian.
+ss_earth: SS 1.59, diameter 1600 yojanas; circumference = sqrt(10) x diameter.
+
+ss_sanskrit_edition:
+  cite: Surya Siddhanta with Ranganatha's Gudharthaprakasaka, ed. F. E. Hall and Bapu Deva Sastri, Bibliotheca Indica, Calcutta, 1859
+  pages_read: "24-32 (1.27-51), 74-80 (2.33-44); Google Books scan, consulted 2026-12-06"
+  result: every revolution number, day count and epicycle in Burgess agrees with the printed verses; see ss_verses.yaml
+  open: sine-table verses 2.15-22 not yet read from the print
+
+dating_literature:   # consulted 2026-12-06
+  pingree1981: >-
+    D. Pingree, Jyotihsastra: Astral and Mathematical Literature, A History of Indian Literature VI.4, Harrassowitz,
+    1981, p. 23: the Saurapaksa "was initiated in about 800 by the unknown author of the 'modern' Suryasiddhanta".
+  mercier1987: >-
+    R. Mercier, "The meridians of reference of Indian astronomical canons", in Astronomy and Mathematics in Ancient
+    India (IAU Colloquium 91), 1987, pp. 97-107, doi:10.1017/S0252921100105913. Section 4.3 and table p. 104: the
+    'Surya Siddhanta' there is the old one of the Pancasiddhantika, 502.0 +- 5.41 (statistic 0 1111 01101), meridian
+    77;28 +- 1;54; Aryabhata 502.1 +- 5.10. Section 6.3: Karana Tilaka has the modern SS parameters except lunar apogee
+    488211 and node -232234. No date for the modern SS is given there. (A '954' recension figure quoted by a search tool
+    is not in this paper.)
+  billard1971: >-
+    R. Billard, L'astronomie indienne, PEFEO 83, Paris, 1971. Not available; summarised in S. N. Sen and K. S. Shukla
+    (eds.), History of Astronomy in India, INSA 1985, ch. 3, pp. 122-128 (Aryabhata's systems converge near 510 CE).
+  plofker2009: K. Plofker, Mathematics in India, Princeton 2009, pp. 115-117 on Bentley and Billard.

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narayana's Magic Squares</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, playful and exact
+   IDEA a chessboard and two palm leaves pressed together: knight moves fill a square; two leaves fold into one
+   PICTURE a live 4x4 board with the knight's path drawn, and the folding of chadya + chadaka into a magic square
+   COLOUR leaf gold ground (series), soot ink, vermilion for the knight and the sums
+   TYPE Tiro Devanagari Sanskrit + Hanken Grotesk
+   LAYOUT knight board and controls side by side; folding row of three grids; verses; Lean; sources */
+:root{color-scheme:light dark;--bg:light-dark(#f6ecd2,#17120a);--leaf:light-dark(#dcb766,#3a2c12);--ink:light-dark(#1d1408,#f3e6c4);--soft:light-dark(#5b4a2c,#c8b48a);--red:light-dark(#c2301a,#ff7a5c);--card:light-dark(#fffaf0,#211a0e);--rule:light-dark(#d9c79c,#3d311b);--dark:light-dark(#efe2bf,#2a2112)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.dv{font-family:"Tiro Devanagari Sanskrit",serif}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:26px;line-height:1.15;margin:0 0 12px}
+a{color:var(--red)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button,select{font:inherit;font-size:16px}.btn{min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--leaf)}.crumb{font-size:14px;color:var(--soft);margin-bottom:10px}.crumb a{color:var(--ink)}
+.kn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:18px}@media(max-width:820px){.kn{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.board{position:relative;aspect-ratio:1;max-width:420px;margin:0 auto}
+.board .g{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.board button{border:0;font-size:clamp(20px,4vw,30px);font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer;min-height:44px}
+.board button:nth-child(8n+1),.board button:nth-child(8n+3),.board button:nth-child(8n+6),.board button:nth-child(8n+8){background:var(--dark)}
+.board button:nth-child(8n+2),.board button:nth-child(8n+4),.board button:nth-child(8n+5),.board button:nth-child(8n+7){background:var(--card)}
+.board button.one{color:var(--red)}
+.board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ctl{display:grid;gap:10px}.ctl label{display:grid;gap:4px;font-size:14px;color:var(--soft)}.ctl select{min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.big{font-size:clamp(28px,5vw,40px);font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.ok{font-weight:700}.small{font-size:14px;color:var(--soft)}
+</style>
+<header class="band top"><div class="wrap">
+ <div class="crumb"><a href="../">Ganita Pramana</a> / Module 4 of 10</div>
+ <h1>Narayana's magic squares</h1>
+ <p style="max-width:68ch;margin:0">In 1356 Nārāyaṇa Paṇḍita gave the fullest treatment of magic squares of his age, in the last chapter of his Gaṇitakaumudī. Here are two of his methods. First: fill a 4×4 square by a chess knight's moves, and every row, column and diagonal, even the broken ones that wrap round the edges, adds to 34. Click any cell to put 1 there.</p>
+ <div class="kn">
+  <div class="panel">
+   <div class="board" id="board"><div class="g" id="cells"></div><svg id="path" aria-hidden="true"></svg></div>
+  </div>
+  <div class="panel ctl">
+   <label for="m1">Knight's move from 1 to 2<select id="m1"></select></label>
+   <label for="m2">Knight's move from 1 to 3<select id="m2"></select></label>
+   <label for="m5">Knight's move from 1 to 5<select id="m5"></select></label>
+   <div><span class="small">This is square</span> <span class="big" id="which"></span> <span class="small">of 384</span></div>
+   <div id="sums"></div>
+   <p class="small" style="margin:0">16 cells for 1 × 4 × 3 × 2 move choices = 384. Narayana said there are 384 such squares. We checked every 4×4 square by computer: there are exactly 384 (also proved in Lean, see below), and these rules make every one of them.</p>
+  </div>
+ </div>
+</div></header>
+
+<style>.fold{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}@media(max-width:820px){.fold{grid-template-columns:minmax(0,1fr)}}
+.mat{display:grid;gap:2px;font-variant-numeric:tabular-nums;font-size:clamp(11px,1.5vw,15px)}.mat span{background:var(--card);border:1px solid var(--rule);text-align:center;padding:4px 0;border-radius:3px}
+.op{font-size:28px;text-align:center}.fctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}</style>
+<section class="band"><div class="wrap">
+ <h2>Folding two leaves into one (sampuṭa-vidhi)</h2>
+ <p style="max-width:70ch">For squares of order 4k, Narayana builds two simple squares and lays one on the other, like palms pressed together. The chādya is made from 1 to n; the chādaka from 0, n, 2n, … Add them cell by cell and the result is magic, and pandiagonal too.</p>
+ <div class="fctl"><label for="fn">Order</label><select id="fn" class="btn"><option>4</option><option selected>8</option><option>12</option><option>16</option></select><span id="fok" class="ok"></span></div>
+ <div class="fold">
+  <div><div class="small">Chādya (from 1 … n)</div><div class="mat" id="fa"></div></div>
+  <div><div class="small">Chādaka (from 0, n, 2n …)</div><div class="mat" id="fb"></div></div>
+  <div><div class="small">Sum: the magic square</div><div class="mat" id="fc"></div></div>
+ </div>
+</div></section>
+
+<style>.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.src li{margin-bottom:10px}pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;font-size:14px;overflow-x:auto}</style>
+<section class="band"><div class="wrap two">
+ <div>
+  <h2>The cows of Gaṇitakaumudī, chapter 3</h2>
+  <p class="dv" style="font-size:19px;line-height:1.6;margin:0 0 8px">प्रतिवर्षं गौः सूते वर्षत्रितयेन तर्णकी तस्याः ।<br>विद्वन् विंशतिवर्षैर्गोरेकस्याश्च सन्ततिं कथय ॥</p>
+  <p>"A cow bears a calf every year, and her calf does the same from its third year. Learned one, tell me the offspring of one cow in twenty years." Nārāyaṇa's rule: take three from the years again and again; the remainders are the terms of the once-, twice-, thrice-repeated sums; add them, the years, and one.</p>
+  <p class="small">Checked against the printed page: Gaṇitakaumudī Part I (ed. Dvivedi, 1936), chapter 3, p. 126; the worked answer 2745 is on p. 127. The print gives no verse numbers here, and the editor reports a missing half-verse and supplies a reconstruction; that reconstruction is not reproduced here.</p>
+ </div>
+ <div class="panel" aria-live="polite">
+  <div class="fctl"><label for="yrs">Years</label><input id="yrs" type="range" min="1" max="40" value="20" style="flex:1 1 200px;accent-color:var(--red);min-height:44px"><span class="big" id="yv">20</span></div>
+  <div id="cowsteps" class="small"></div>
+  <div style="margin-top:8px">Herd: <span class="big" id="cowtotal"></span></div>
+  <div id="cowcheck" class="small"></div>
+ </div>
+</div></section>
+
+<section class="band" style="background:var(--leaf)"><div class="wrap two">
+ <div>
+  <h2>The knight's-move verses (Gaṇitakaumudī 14.10-12)</h2>
+  <p class="dv" style="font-size:20px;line-height:1.6;margin:0 0 8px">चतुरङ्गतुरगगत्या द्वौ द्वौ श्रेढीसमुद्भवावङ्कौ ।<br>न्यस्य क्रमोत्क्रमेण च कोष्ठैक्यैकान्तरेण च तौ ॥१०॥<br>सव्यासव्यतुरङ्गमरीत्या कोष्ठान् प्रपूरयेदङ्कैः ।<br>समगर्भे षोडशगृहभद्रे प्रोक्तो विधिश्चायम् ॥११॥<br>तिर्यक्कोष्ठगतानामूर्ध्वस्थानां च कर्णगानां च ।<br>अङ्कानां संयोगः पृथग्मिथो जायते तुल्यः ॥१२॥</p>
+  <p>By the chess knight's move, place the numbers of the progression two at a time, in order and in reverse order, in adjacent cells and with one cell between, filling the cells to left and right: this rule is for the 16-cell samagarbha square. The sums along rows, columns and diagonals each come out equal. <span class="small">(Dvivedi's edition, Part II, 1942, pp. 358-359, checked against the scan. Our summary.)</span></p>
+  <h2>The folding verses (14.24-29)</h2>
+  <p class="dv" style="font-size:19px;line-height:1.6;margin:0 0 8px">समगर्भे द्वे कार्ये छादकसंज्ञं तयोर्भवेदेकम् ॥२४॥<br>छाद्याभिधानमन्यत् करसंपुटवच्च संपुटो ज्ञेयः । …<br>भद्रस्यार्धं क्रमगैरुत्क्रमगैः पूरयेदर्धम् ।<br>भद्राणामिह संपुटविधिरुक्तो नृहरितनयेन ॥२९॥</p>
+  <p>Make two squares, one the cover (chādaka) and one the covered (chādya), and fold them together like the palms of the hands. … Half the square is filled in order, half in reverse. "The folding rule for magic squares was stated by the son of Nṛhari", that is, Nārāyaṇa himself. <span class="small">(pp. 373-375, verse numbers read from the print; full text in sources/narayana/sources.yaml. The printed example on p. 375, with target sum 40, is checked in the tests.)</span></p>
+  <h2>Odd orders (14.41–42)</h2>
+  <p class="dv" style="font-size:19px;line-height:1.6;margin:0 0 8px">पङ्क्तौ मूलगुणाख्ये स्तः प्राग्वत् साध्ये तदादिमम् ।<br>आदिमायामूर्ध्वपङ्क्तौ मध्यमे कोष्ठके लिखेत् ॥४१॥<br>तदधः क्रमपङ्क्त्यङ्काञ्छिष्टाङ्कानूर्ध्वतः क्रमात् ।<br>द्वितीयाद्यच्छादकयोः प्राग्वत् संपुटने भवेत् ॥४२॥</p>
+  <p>Build the two sequences as before. Write the first number in the middle cell of the top row, the rest of the sequence below it, and the leftover numbers from the top again; fold the covered and the cover as before. The printed examples are a 3×3 square with sum 24 (9 1 14 / 13 8 3 / 2 15 7), a 5×5 with sum 90 and a 7×7 with sum 238; the code reproduces all three, and gives a normal magic square for every odd order up to 25. In Lean (lean/GanitaPramana/Folding.lean) the rule is proved for every odd order: rows, columns and both diagonals have equal sums whenever each sequence's middle term is its average, and no two cells use the same pair of terms. <span class="small">(Dvivedi, Part II, pp. 387–389. The 1942 print and the reading discussed by Sridharan and Srinivas (IJHS 47, 2012, p. 598) differ. The textual variants require further review.)</span></p>
+  <h2>Proved in Lean 4</h2>
+  <p>File <code>lean/GanitaPramana/Narayana.lean</code>, core Lean. Each check runs in Lean's kernel. The whole library compiles with Lean 4.35.0 (no <code>sorry</code>, no extra axioms):</p>
+  <ul class="src">
+   <li><code>folding_4</code>, <code>folding_8</code>, <code>folding_12</code>: the folding method gives pandiagonal magic squares of orders 4, 8 and 12.</li>
+   <li><code>folding_8_eq_N1</code>: our folding rule reproduces the published 8×8 square exactly.</li>
+   <li><code>turagagati_example</code>: a knight's-move square is pandiagonal.</li>
+   <li><code>cows_20</code> and <code>cowsRule_eq_herd</code>: his cow rule gives 2745 for twenty years, and agrees with the recurrence a(n) = a(n−1) + a(n−3) for every n below 40.</li>
+   <li><code>cowsRule_general</code> (CowsGeneral.lean, with Mathlib): his rule agrees with the recurrence for <b>every</b> number of years. His repeated sums are the binomial sums C(n − 2k, k + 1), and these add up to the sequence.</li>
+   <li><code>magic</code> (Folding.lean, with Mathlib): for every odd order, folding gives equal row, column and diagonal sums, provided each sequence's middle term is its average.</li>
+  </ul>
+  <p class="small">The count of 384 is now proved in Lean (Pandiagonal384.lean, <code>count_384</code>, compiled with Lean 4.35.0, no <code>sorry</code>, no extra axioms): the 16 line equations fix every entry from four of them; sliding a square around the board keeps it pandiagonal, so every square is a slide of one with 1 in the corner; Lean's kernel checks the candidates with 1 in the corner and finds exactly 24; their 16 slides are 384 different squares, and there are no others. The theorem for every order 4k (proved on paper by Sridharan and Srinivas) is the next Lean target.</p>
+ </div>
+ <div>
+  <h2>Sources</h2>
+  <ul class="src">
+   <li>M. Varuneshwar Reddy, D. G. Sooryanarayan, K. Ramasubramanian, "Turagagati method for 4 × 4 pandiagonal magic squares by Nārāyaṇa Paṇḍita", Indian Journal of History of Science 59 (2024) 123-142. <a href="https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/01-43539_2024_127_OnlinePDF123-142.pdf">PDF</a>.</li>
+   <li>P. Jawalgekar, D. G. Sooryanarayan, K. Ramasubramanian, "Gaṇitakaumudī of Nārāyaṇa Paṇḍita", <a href="https://bhavana.org.in/ga%E1%B9%87itakaumudi-of-naraya%E1%B9%87a-pa%E1%B9%87%E1%B8%8Dita/">Bhāvanā</a>.</li>
+   <li>R. Sridharan and M. D. Srinivas, "Folding method of Nārāyaṇa Paṇḍita for the construction of samagarbha and viṣama magic squares", IJHS 47 (2012).</li>
+   <li>"Namaste Franklin, from the magic squares of Narayana Pandita", <a href="https://arxiv.org/abs/2108.08915">arXiv:2108.08915</a> (its Table 1 prints 5 for 15 at row 3, column 6).</li>
+   <li>T. Kusuba, Combinatorics and Magic Squares in India (PhD, Brown, 1993); P. Singh, Gaṇita Bhāratī 24 (2002); Gaṇitakaumudī ed. P. Dvivedi, Benares (<a href="https://archive.org/details/ganithakoumudipa015625mbp">part II scan</a>).</li>
+  </ul>
+<pre><code>node --test tests/*.test.mjs
+cd lean && lake build</code></pre>
+ </div>
+</div></section>
+<footer class="band" style="border-top:1px solid var(--rule);font-size:14px;color:var(--soft)"><div class="wrap">Ganita Pramana by codebydaksh. Original code MIT; original text CC BY 4.0. Third-party materials retain their applicable rights.</div></footer>
+
+<script type="module">
+import { turagagati, folding, isMagic, KNIGHT, cowsByRule, cowsByRecurrence } from '../engine/narayana.js';
+{
+const $ = (id) => document.getElementById(id);
+const name = (m) => `${m[0] === 2 ? 'two down' : m[0] === 1 ? 'one down' : 'one up'}, ${m[1] === 2 ? 'two across' : m[1] === 1 ? 'one right' : 'one left'}`;
+let start = [0, 0];
+function fillSelects() {
+  const i1 = +$('m1').value || 0;
+  $('m1').innerHTML = KNIGHT.map((m, i) => `<option value="${i}">${name(m)}</option>`).join(''); $('m1').value = i1;
+  const rest = KNIGHT.filter((_, i) => i !== i1); const i2 = Math.min(+$('m2').value || 0, 2);
+  $('m2').innerHTML = rest.map((m, i) => `<option value="${i}">${name(m)}</option>`).join(''); $('m2').value = i2;
+  const left = rest.filter((_, i) => i !== i2); const i5 = Math.min(+$('m5').value || 0, 1);
+  $('m5').innerHTML = left.map((m, i) => `<option value="${i}">${name(m)}</option>`).join(''); $('m5').value = i5;
+}
+const sv = $('path');
+function render() {
+  fillSelects();
+  const i1 = +$('m1').value, i2 = +$('m2').value, i5 = +$('m5').value;
+  const { square, order } = turagagati(start, i1, i2, i5);
+  $('cells').innerHTML = square.flat().map((v, k) => `<button class="${v === 1 ? 'one' : ''}" data-k="${k}" aria-label="Cell ${Math.floor(k / 4) + 1},${k % 4 + 1}: ${v}">${v}</button>`).join('');
+  $('which').textContent = (start[0] * 4 + start[1]) * 24 + i1 * 6 + i2 * 2 + i5 + 1;
+  const ok = isMagic(square, true);
+  const rows = square.map((r) => r.reduce((a, b) => a + b, 0)).join(', ');
+  $('sums').innerHTML = `<div>Row sums: <span class="ok">${rows}</span></div><div>All 8 broken diagonals: <span class="ok">${ok ? 'each 34' : 'not equal'}</span></div>`;
+  const W = sv.clientWidth, c = W / 4, P = (v) => [order[v][1] * c + c / 2, order[v][0] * c + c / 2];
+  let s = '';
+  for (const b of [1, 5, 9, 13]) for (const [a, d] of [[b, b + 1], [b, b + 2]]) {
+    const [x1, y1] = P(a), [x2, y2] = P(d); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--red)" stroke-width="2" opacity=".55" stroke-dasharray="5 4"/>`;
+  }
+  sv.innerHTML = s;
+}
+$('cells').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.k; start = [Math.floor(k / 4), k % 4]; render(); });
+for (const id of ['m1', 'm2', 'm5']) $(id).addEventListener('change', render);
+const ro = new ResizeObserver(render); ro.observe(sv);
+function fold() {
+  const n = +$('fn').value; const f = folding(n);
+  const mat = (m) => `<div class="mat" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${m.flat().map((v) => `<span>${v}</span>`).join('')}</div>`;
+  $('fa').outerHTML = `<div id="fa">${mat(f.chadya)}</div>`; $('fb').outerHTML = `<div id="fb">${mat(f.chadaka)}</div>`; $('fc').outerHTML = `<div id="fc">${mat(f.square)}</div>`;
+  $('fok').textContent = isMagic(f.square, true) ? `Every row, column and broken diagonal sums to ${n * (n * n + 1) / 2}.` : 'Not magic';
+}
+$('fn').addEventListener('change', fold);
+function cows() {
+  const y = +$('yrs').value; $('yv').textContent = y;
+  const r = cowsByRule(y, 3);
+  $('cowsteps').innerHTML = r.steps.map((st) => `${st.k}-fold sum of 1…${st.pada} = ${st.sum.toLocaleString()}`).join('<br>') + `<br>+ ${y} years + 1`;
+  $('cowtotal').textContent = r.total.toLocaleString();
+  const rec = cowsByRecurrence(y)[y];
+  $('cowcheck').textContent = rec === r.total ? `Matches the recurrence a(n) = a(n−1) + a(n−3): ${rec.toLocaleString()}.` : 'Does not match the recurrence';
+}
+$('yrs').addEventListener('input', cows);
+render(); fold(); cows();
+}
+</script>
+</body>
+</html>

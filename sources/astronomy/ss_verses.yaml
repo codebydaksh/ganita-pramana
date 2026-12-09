@@ -1,0 +1,143 @@
+# Surya Siddhanta, Sanskrit text as printed in: Surya Siddhanta with Ranganatha's Gudharthaprakasaka,
+# ed. F. E. Hall and Bapu Deva Sastri, Bibliotheca Indica, Calcutta, 1859 (Google Books scan, pages
+# consulted 2026-12-06). Read from the page images. Printed page numbers are the book's own.
+# 'words' = our segmentation into number words, units first; checked by tests/bhutasankhya.test.mjs.
+verses:
+  - ref: "1.29"
+    page: 24
+    text: युगे सूर्यज्ञशुक्राणां खचतुष्करदार्णवाः । कुजार्किगुरुशीघ्राणां भगणाः पूर्वयायिनाम् ॥२९॥
+    numbers: {sun_mercury_venus_mean_and_sighra_of_mars_jupiter_saturn: {words: [khacatushka, rada, arnava], value: 4320000}}
+  - ref: "1.30"
+    page: 25
+    text: इन्दो रसाग्नित्रित्रीषुसप्तभूधरमार्गणाः । दस्रत्र्यष्टरसाङ्काक्षिलोचनानि कुजस्य तु ॥३०॥
+    numbers:
+      moon: {words: [rasa, agni, tri, tri, ishu, sapta, bhudhara, margana], value: 57753336}
+      mars: {words: [dasra, tri, ashta, rasa, anka, akshi, locana], value: 2296832}
+  - ref: "1.31"
+    page: 25
+    text: बुधशीघ्रस्य शून्यर्तुखाद्रित्र्यङ्कनगेन्दवः । बृहस्पतेः खदस्राक्षिवेदषड्वह्नयस्तथा ॥३१॥
+    numbers:
+      mercurySighra: {words: [shunya, rtu, kha, adri, tri, anka, naga, indu], value: 17937060}
+      jupiter: {words: [kha, dasra, akshi, veda, shat, vahni], value: 364220}
+  - ref: "1.32"
+    page: 25
+    text: सितशीघ्रस्य षट्सप्तत्रियमाश्विखभूधराः । शनेर्भुजङ्गषट्पञ्चरसवेदनिशाकराः ॥३२॥
+    numbers:
+      venusSighra: {words: [shat, sapta, tri, yama, ashvi, kha, bhudhara], value: 7022376}
+      saturn: {words: [bhujanga, shat, panca, rasa, veda, nishakara], value: 146568}
+  - ref: "1.33"
+    page: 26
+    text: चन्द्रोच्चस्याग्निशून्याश्विवसुसर्पार्णवा युगे । वामं पातस्य वस्वग्नियमाश्विशिखिदस्रकाः ॥३३॥
+    numbers:
+      moonApogee: {words: [agni, shunya, ashvi, vasu, sarpa, arnava], value: 488203}
+      moonNode: {words: [vasu, agni, yama, ashvi, shikhi, dasra], value: 232238}
+  - ref: "1.34"
+    page: 26
+    text: भानामष्टाक्षिवसुद्रित्रिद्विद्व्यष्टशरेन्दवः । भोदया भगणैः स्वैः स्वैरूनाः स्वस्वोदया युगे ॥३४॥
+    numbers: {asterism_risings: {words: [ashta, akshi, vasu, adri, tri, dvi, dvi, ashta, shara, indu], value: 1582237828}}
+    note: the compound is read भानाम् अष्ट-अक्षि-वसु-अद्रि-त्रि-द्वि-द्वि-अष्ट-शर-इन्दवः; the scan is faint here.
+  - ref: "1.37"
+    page: 29
+    text: वसुद्व्यष्टाद्रिरूपाङ्कसप्ताद्रितिथयो युगे । चान्द्राः खाष्टखखव्योमखाग्निखर्तुनिशाकराः ॥३७॥
+    numbers:
+      civil_days: {words: [vasu, dvi, ashta, adri, rupa, anka, sapta, adri, tithi], value: 1577917828}
+      lunar_days: {words: [kha, ashta, kha, kha, vyoma, kha, agni, kha, rtu, nishakara], value: 1603000080}
+  - ref: "1.41-42"
+    page: 30
+    text: >-
+      प्राग्गतेः सूर्यमन्दस्य कल्पे सप्ताष्टवह्नयः । कौजस्य वेदखयमा बौधस्याष्टर्तुवह्नयः ॥४१॥
+      खखरन्ध्राणि जैवस्य शौक्रस्यार्थगुणेषवः । गोऽग्नयः शनिमन्दस्य पातानामथ वामतः ॥४२॥
+    numbers:
+      sun_apsis: {words: [sapta, ashta, vahni], value: 387}
+      mars_apsis: {words: [veda, kha, yama], value: 204}
+      mercury_apsis: {words: [ashta, rtu, vahni], value: 368}
+      jupiter_apsis: {words: [kha, kha, randhra], value: 900}
+      venus_apsis: {words: [artha, guna, ishu], value: 535}
+      saturn_apsis: {words: [go, agni], value: 39}
+  - ref: "1.43-44"
+    page: 31
+    text: >-
+      मनुदस्रास्तु कौजस्य बौधस्याष्टाष्टसागराः । कृताद्रिचन्द्रा जैवस्य त्रिखाङ्काश्च भृगोस्तथा ॥४३॥
+      शनिपातस्य भगणाः कल्पे यमरसर्तवः । भगणाः पूर्वमेवात्र प्रोक्ताश्चन्द्रोच्चपातयोः ॥४४॥
+    numbers:
+      mars_node: {words: [manu, dasra], value: 214}
+      mercury_node: {words: [ashta, ashta, sagara], value: 488}
+      jupiter_node: {words: [krta, adri, candra], value: 174}
+      venus_node: {words: [tri, kha, anka], value: 903}
+      saturn_node: {words: [yama, rasa, rtu], value: 662}
+  - ref: "1.47"
+    page: 32
+    text: (... ॥४६॥) सूर्याब्दसंख्यया ज्ञेयाः कृतस्यान्ते गता अमी । खचतुष्कयमाद्र्यग्निशररन्ध्रनिशाकराः ॥४७॥
+    numbers: {years_to_end_of_krita: {words: [khacatushka, yama, adri, agni, shara, randhra, nishakara], value: 1953720000}}
+  - ref: "2.17-22"
+    page: "68 (17-20), 69 (21-22)"
+    note: >-
+      The recorded PDF numbers this page 76; the printed page number is 68. The print reads नागाद्रि in 2.20 (naaga, 8),
+      which decodes to 3178; Burgess's table has 3177 (naga, 7). 3438 sin 67.5 deg = 3176.3. Kept as a variant to
+      check against Burgess's note and other editions; the engine uses 3177.
+    text: >-
+      तत्त्वाश्विनोऽङ्काब्धिकृता रूपभूमिधरर्तवः । खाङ्काष्टौ पञ्चशून्येशा बाणरूपगुणेन्दवः ॥१७॥
+      शून्यलोचनपञ्चैकाश्छिद्ररूपमुनीन्दवः । वियच्चन्द्रातिधृतयो गुणरन्ध्राम्बराश्विनः ॥१८॥
+      मुनिषड्यमनेत्राणि चन्द्राग्निकृतदस्रकाः । पञ्चाष्टविषयाक्षीणि कुञ्जराश्विनगाश्विनः ॥१९॥
+      रन्ध्रपञ्चाष्टकयमा वस्वद्र्यङ्कयमास्तथा । कृताष्टशून्यज्वलना नागाद्रिशशिवह्नयः ॥२०॥
+      षट्पञ्चलोचनगुणाश्चन्द्रनेत्राग्निवह्नयः । यमाद्रिवह्निज्वलना रन्ध्रशून्यार्णवाग्नयः ॥२१॥
+      रूपाग्निसागरगुणा वस्वग्निकृतवह्नयः । प्रोज्झ्योत्क्रमेण व्यासार्धादुत्क्रमज्यार्धपिण्डकाः ॥२२॥
+    sines:
+      - {words: [tattva, ashvi], value: 225}
+      - {words: [anka, abdhi, krta], value: 449}
+      - {words: [rupa, bhumidhara, rtu], value: 671}
+      - {words: [kha, anka, ashta], value: 890}
+      - {words: [panca, shunya, isha], value: 1105}
+      - {words: [bana, rupa, guna, indu], value: 1315}
+      - {words: [shunya, locana, panca, eka], value: 1520}
+      - {words: [chidra, rupa, muni, indu], value: 1719}
+      - {words: [viyat, candra, atidhrti], value: 1910}
+      - {words: [guna, randhra, ambara, ashvi], value: 2093}
+      - {words: [muni, shat, yama, netra], value: 2267}
+      - {words: [candra, agni, krta, dasra], value: 2431}
+      - {words: [panca, ashta, vishaya, akshi], value: 2585}
+      - {words: [kunjara, ashvi, naga, ashvi], value: 2728}
+      - {words: [randhra, panca, ashtaka, yama], value: 2859}
+      - {words: [vasu, adri, anka, yama], value: 2978}
+      - {words: [krta, ashta, shunya, jvalana], value: 3084}
+      - {words: [naaga, adri, shashi, vahni], value: 3178}
+      - {words: [shat, panca, locana, guna], value: 3256}
+      - {words: [candra, netra, agni, vahni], value: 3321}
+      - {words: [yama, adri, vahni, jvalana], value: 3372}
+      - {words: [randhra, shunya, arnava, agni], value: 3409}
+      - {words: [rupa, agni, sagara, guna], value: 3431}
+      - {words: [vasu, agni, krta, vahni], value: 3438}
+  - ref: "2.34"
+    page: 74
+    text: रवेर्मन्दपरिध्यंशा मनवः शीतगो रदाः । युग्मान्ते विषमान्ते च नखलिप्तोनितास्तयोः ॥३४॥
+    numbers: {sun_manda: {words: [manu], value: 14}, moon_manda: {words: [rada], value: 32}, odd_quadrant_reduction_minutes: {words: [nakha], value: 20}}
+  - ref: "2.35"
+    page: 75
+    text: युग्मान्तेऽर्थाद्रयः खाग्नी सुराः सूर्या नवार्णवाः । ओजे द्व्यगा वसुयमा रदा रुद्रा गजाब्धयः ॥३५॥
+    numbers:
+      manda_even: {mars: {words: [artha, adri], value: 75}, mercury: {words: [kha, agni], value: 30}, jupiter: {words: [sura], value: 33}, venus: {words: [surya], value: 12}, saturn: {words: [nava, arnava], value: 49}}
+      manda_odd: {mars: {words: [dvi, aga], value: 72}, mercury: {words: [vasu, yama], value: 28}, jupiter: {words: [rada], value: 32}, venus: {words: [rudra], value: 11}, saturn: {words: [gaja, abdhi], value: 48}}
+  - ref: "2.36"
+    page: 75
+    text: कुजादीनामतः शैघ्र्या युग्मान्तेऽर्थाग्निदस्रकाः । गुणाग्निचन्द्राः खनगा द्विरसाक्षीणि गोऽग्नयः ॥३६॥
+    numbers: {sighra_even: {mars: {words: [artha, agni, dasra], value: 235}, mercury: {words: [guna, agni, candra], value: 133}, jupiter: {words: [kha, naga], value: 70}, venus: {words: [dvi, rasa, akshi], value: 262}, saturn: {words: [go, agni], value: 39}}}
+  - ref: "2.37"
+    page: 75
+    text: ओजान्ते द्वित्रियमला द्विविश्वे यमपर्वताः । खर्तुदस्रा वियद्वेदाः शीघ्रकर्मणि कीर्तिताः ॥३७॥
+    numbers: {sighra_odd: {mars: {words: [dvi, tri, yamala], value: 232}, mercury: {words: [dvi, vishve], value: 132}, jupiter: {words: [yama, parvata], value: 72}, venus: {words: [kha, rtu, dasra], value: 260}, saturn: {words: [viyat, veda], value: 40}}}
+  - ref: "2.38-39"
+    page: 76
+    text: >-
+      ओजयुग्मान्तरगुणा भुजज्या त्रिज्ययोद्धृता । युग्मवृत्ते धनर्णं स्यादोजादूनाधिके स्फुटम् ॥३८॥
+      तद्गुणे भुजकोटिज्ये भगणांशविभाजिते । तद्भुजज्याफलधनुर्मान्दं लिप्तादिकं फलम् ॥३९॥
+  - ref: "2.40-42"
+    page: 78
+    text: >-
+      शैघ्र्यं कोटिफलं केन्द्रे मकरादौ धनं स्मृतम् । संशोध्यं तु त्रिजीवायां कर्क्यादौ कोटिजं फलम् ॥४०॥
+      तद्बाहुफलवर्गैक्यान्मूलं कर्णश्चलाभिधः । त्रिज्याभ्यस्तं भुजफलं चलकर्णविभाजितम् ॥४१॥
+      लब्धस्य चापं लिप्तादिफलं शैघ्र्यमिदं स्मृतम् । एतदाद्ये कुजादीनां चतुर्थे चैव कर्मणि ॥४२॥
+  - ref: "2.43-44"
+    page: 80
+    text: >-
+      मान्दं कर्मैकमर्केन्द्वोर्भौमादीनामथोच्यते । शैघ्र्यं मान्दं पुनर्मान्दं शैघ्र्यं चत्वार्यनुक्रमात् ॥४३॥
+      मध्ये शीघ्रफलस्यार्धं मान्दमर्धफलं तथा । मध्यग्रहे मन्दफलं सकलं शैघ्र्यमेव च ॥४४॥

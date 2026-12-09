@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katapayadi Decoder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, scholarly but alive
+   IDEA a Kerala palm-leaf manuscript (ola): syllables incised on a leaf, numbers read right to left
+   PICTURE the leaf strip, each akshara a cell with its digit dropping below, the number assembled large
+   COLOUR leaf gold ground, soot-black ink, vermilion for the consonant that counts
+   TYPE Tiro Devanagari Sanskrit for verses, Hanken Grotesk for interface
+   LAYOUT input and leaf full width under a modest title; trace, encoder, raga, rule and sources below */
+:root{color-scheme:light dark;--bg:light-dark(#f6ecd2,#17120a);--leaf:light-dark(#dcb766,#3a2c12);--leaf2:light-dark(#c99d45,#4a3816);--ink:light-dark(#1d1408,#f3e6c4);--soft:light-dark(#5b4a2c,#c8b48a);--red:light-dark(#c2301a,#ff7a5c);--card:light-dark(#fffaf0,#211a0e);--rule:light-dark(#d9c79c,#3d311b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.dv{font-family:"Tiro Devanagari Sanskrit","Noto Serif Devanagari",serif}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:26px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+a{color:var(--red)}button,input,select{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}.btn:hover{background:var(--leaf)}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:500;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--leaf);padding-bottom:0}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:10px}.crumb a{color:var(--ink)}
+.lede{max-width:62ch;margin:0 0 18px}
+.inrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#verse{flex:1 1 380px;min-height:48px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);font-size:20px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.presets .btn{font-size:15px;min-height:40px;padding:6px 12px}
+.leaf{position:relative;margin-top:22px;background:linear-gradient(180deg,var(--leaf2),var(--leaf) 30%,var(--leaf2));border-radius:14px 14px 0 0;padding:22px 22px 18px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-bottom:0}
+.leaf::before,.leaf::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);transform:translateY(-50%)}.leaf::before{left:30%}.leaf::after{right:30%}
+.cells{display:flex;flex-wrap:wrap;gap:6px 4px;position:relative;z-index:1}
+.cell{display:grid;grid-template-rows:auto auto;justify-items:center;min-width:46px;padding:6px 6px 4px;border-radius:8px;background:color-mix(in srgb,var(--card) 55%,transparent);animation:drop .35s ease both}
+.cell .ak{font-size:28px;line-height:1.25}.cell .dg{font-size:22px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.cell.skip{opacity:.45}.cell.skip .dg{color:var(--soft);font-size:15px;font-weight:500}
+@keyframes drop{from{transform:translateY(-6px);opacity:0}}
+.result{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;background:var(--ink);color:var(--bg);padding:18px 22px;border-radius:0 0 14px 14px}
+.result .lab{font-size:14px;opacity:.8}.num{font-size:clamp(30px,6vw,56px);font-weight:700;letter-spacing:.02em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;line-height:1.05}
+.warn{color:var(--red);font-size:15px;margin-top:6px}.result .warn{color:#ffb39f}
+.dir{font-size:14px;opacity:.85;text-align:right;white-space:nowrap}
+.opt{display:flex;gap:8px;align-items:center;font-size:15px}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div class="crumb"><a href="../">Ganita Pramana</a> / Module 1 of 10</div>
+  <h1>Katapayadi: verses that carry numbers</h1>
+  <p class="lede">Kerala astronomers wrote numbers as words. Each consonant stands for a digit, and the digits are read from right to left. Type a verse in Devanagari or IAST and watch every syllable give up its digit.</p>
+  <div class="inrow">
+   <label for="verse" class="sr" style="position:absolute;left:-9999px">Verse</label>
+   <input id="verse" class="dv" autocomplete="off" spellcheck="false" value="भद्राम्बुधिसिद्धजन्मगणितश्रद्धा स्म यद् भूपगीः">
+   <label class="opt" for="variant">System
+    <select id="variant" class="btn"><option value="standard">Sadratnamala (standard)</option><option value="aryabhata_ii">Aryabhata II variant</option></select>
+   </label>
+  </div>
+  <div class="presets" id="presets"></div>
+  <div class="leaf" aria-live="polite"><div class="cells" id="cells"></div></div>
+  <div class="result"><div><div class="lab" id="what">The number this verse states</div><div class="num" id="num"></div><div class="warn" id="warn"></div></div><div class="dir" id="dir">read right to left</div></div>
+ </div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.trace td.dvt{font-size:20px}.trace td.d{font-weight:700;color:var(--red);text-align:right;white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.field{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}.field input{min-height:44px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);width:14em;max-width:100%}
+.enc{font-size:30px;margin:6px 0}.encl{color:var(--soft);font-size:15px}.big{font-size:34px;font-weight:700;color:var(--red)}
+.small{font-size:14px;color:var(--soft)}
+@media(max-width:600px){.trace thead{display:none}.trace tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--rule)}.trace td{border:0;padding:0}.trace td.n{grid-column:1/-1;font-size:14px;color:var(--soft)}}
+</style>
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Syllable by syllable</h2>
+   <div class="scroll"><table class="trace"><thead><tr><th>Syllable</th><th>Consonants</th><th>Digit</th><th>Rule applied</th></tr></thead><tbody id="trace"></tbody></table></div>
+  </div>
+  <div>
+   <div class="panel">
+    <h2>Encode a number</h2>
+    <div class="field"><label for="n">Number</label><input id="n" inputmode="numeric" value="1729"><button class="btn" id="another">Another spelling</button><button class="btn" id="copy">Copy</button></div>
+    <div class="enc dv" id="encDeva"></div><div class="encl" id="encIast"></div>
+    <p class="small" id="encCount"></p>
+   </div>
+   <div class="panel" style="margin-top:16px">
+    <h2>Carnatic raga numbers</h2>
+    <p class="small" style="margin-top:0">The 72 melakarta ragas are named so that their first two syllables give their number.</p>
+    <div class="field"><label for="raga">Raga</label><input id="raga" value="dhīraśaṅkarābharaṇam"></div>
+    <div><span class="big" id="mela"></span> <span class="small" id="melaNote"></span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.rule{background:var(--leaf);}
+.verse{font-size:clamp(22px,3vw,30px);line-height:1.5;margin:0 0 6px}.iast{font-style:italic;color:var(--soft);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin-top:16px}
+.dgc{background:var(--card);border-radius:10px;padding:10px 12px;border:1px solid var(--rule)}.dgc b{font-size:26px;color:var(--red);margin-right:8px}.dgc span{font-size:20px}
+</style>
+<section class="band rule">
+ <div class="wrap">
+  <h2>The rule, in Sankara Varman's own verse</h2>
+  <p class="verse dv">नञावचश्च शून्यानि संख्याः कटपयादयः।<br>मिश्रे तूपान्त्यहल् संख्या न च चिन्त्यो हलस्वरः॥</p>
+  <p class="iast">nañāvacaś ca śūnyāni saṃkhyāḥ kaṭapayādayaḥ, miśre tūpāntyahal saṃkhyā na ca cintyo halasvaraḥ</p>
+  <p style="max-width:70ch;margin:0">na, ña and vowels standing alone are zero. The consonants starting from ka, ṭa, pa and ya are the digits one to nine. In a conjunct, the consonant just before the vowel gives the digit. A consonant with no vowel is not counted. <span class="small">(Sadratnamala, 1819; our translation; edition: K. V. Sarma 2001.)</span></p>
+  <div class="grid" id="table"></div>
+ </div>
+</section>
+
+<style>
+.src li{margin-bottom:10px}.thm code{font-size:14px}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;font-size:14px}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
+</style>
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Sources</h2>
+   <ul class="src">
+    <li>S. R. Sarma, "The Katapayadi system of numerical notation and its spread outside Kerala", <i>Revue d'Histoire des Mathématiques</i> 18 (2012) 37-66. <a href="https://www.numdam.org/item/10.24033/rhm.167.pdf">PDF</a>. Rule table, the two genuine variants, the examples naṭanara, rāghavāya and the Nārāyaṇīyam date.</li>
+    <li>K. V. Sarma, "Sadratnamala of Sankara Varman", <i>Indian Journal of History of Science</i> 36 (2001), supplement. Edition of the rule verse and the pi verse.</li>
+    <li>V. N. Krishnachandran, "On Śankara Varman's (correct) and Mādhava's (incorrect) values for the circumferences of circles", <a href="https://arxiv.org/abs/2405.11144">arXiv:2405.11144</a>. Devanagari text of Sadratnamala 4.2.</li>
+    <li>Melakarta examples: secondary source for now; to be replaced with a primary Carnatic text before release.</li>
+   </ul>
+   <h2>Still open</h2>
+   <ul class="src">
+    <li>The value of ḷa in Malayalam usage is not yet confirmed from a primary source, so this page reports it rather than guessing.</li>
+    <li>kṣa is read as k + ṣ (6) by the conjunct rule; our sources do not discuss it directly.</li>
+    <li>Simhendramadhyamam: the strict rule gives 87, the tradition uses 57.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Proved in Lean 4</h2>
+   <p>Core Lean, no Mathlib. File <code>lean/GanitaPramana/Katapayadi.lean</code>.</p>
+   <ul class="src thm">
+    <li><code>pi_verse</code>: the Sadratnamala verse decodes to 314159265358979324</li>
+    <li><code>narayaniyam_date</code>: āyurārogyasaukhyam decodes to 1712210</li>
+    <li><code>natanara</code>, <code>raghavaya</code> and four melakarta examples</li>
+    <li><code>not_injective</code>: different syllables carry the same number</li>
+    <li><code>decode_encode</code>: every natural number has an encoding, and decoding inverts the encoder</li>
+   </ul>
+   <p class="small">The syllable lists in the Lean file are checked by a test to match this page's parser exactly.</p>
+   <h2>Reproduce</h2>
+<pre><code>git clone https://github.com/codebydaksh/ganita-pramana
+cd ganita-pramana
+node --test tests/*.test.mjs
+cd lean && lake build</code></pre>
+  </div>
+ </div>
+</section>
+<footer class="band"><div class="wrap">Ganita Pramana by codebydaksh. Original code MIT; original text CC BY 4.0. Third-party materials retain their applicable rights.</div></footer>
+
+<script type="module">
+import { decode, melakarta, encodeWith, encodeOptions, countEncodings, DIGIT_SYLLABLES } from '../engine/katapayadi.js';
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PRESETS = [
+  { label: 'Pi, Sadratnamala 4.2', text: 'भद्राम्बुधिसिद्धजन्मगणितश्रद्धा स्म यद् भूपगीः', v: 'standard', what: 'Circumference of a circle of diameter 10^17 (pi × 10^17 = 314159265358979323.8…)' },
+  { label: 'Nārāyaṇīyam date', text: 'आयुरारोग्यसौख्यम्', v: 'standard', what: 'Kali day 17,12,210, that is 8 December 1586 (Sarma 2012)' },
+  { label: 'rāghavāya (inscription)', text: 'राघवाय', v: 'standard', what: 'Year 1442, Vijayanagara inscription (Sarma 2012)' },
+  { label: 'naṭanara', text: 'naṭanara', v: 'standard', what: 'The year 2010 (Sarma 2012)' },
+  { label: 'Mars, Aryabhata II', text: 'mathathamagagalabhananuna', v: 'aryabhata_ii', what: 'Revolutions of Mars in a kalpa, Mahāsiddhānta 2.7 (read left to right)' },
+];
+let picks = [];
+$('presets').innerHTML = PRESETS.map((p, i) => `<button class="btn" data-i="${i}">${esc(p.label)}</button>`).join('');
+$('presets').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const p = PRESETS[+b.dataset.i];
+  $('verse').value = p.text; $('variant').value = p.v; render(p.what);
+});
+function render(what) {
+  const v = $('variant').value;
+  const r = decode($('verse').value, { variant: v });
+  $('cells').innerHTML = r.trace.map((t, i) => {
+    const skip = t.digit === null || t.digit === undefined;
+    return `<div class="cell${skip ? ' skip' : ''}" style="animation-delay:${Math.min(i, 30) * 25}ms"><span class="ak ${/[ऀ-ॿ]/.test(t.text) ? 'dv' : ''}">${esc(t.text)}</span><span class="dg">${skip ? 'none' : esc(t.digit)}</span></div>`;
+  }).join('') || '<span class="small">Type a verse above.</span>';
+  $('num').textContent = r.number ?? '—';
+  $('warn').textContent = r.warnings.join('; ');
+  $('dir').textContent = v === 'aryabhata_ii' ? 'read left to right' : 'read right to left';
+  $('what').textContent = what || (v === 'aryabhata_ii' ? 'The number (Aryabhata II system)' : 'The number this verse states');
+  $('trace').innerHTML = r.trace.map((t) => `<tr><td class="dvt ${/[ऀ-ॿ]/.test(t.text) ? 'dv' : ''}">${esc(t.text)}</td><td>${esc(t.cluster.map((c) => c.name + 'a').join(' + ') || 'vowel')}</td><td class="d">${t.digit === null ? '' : esc(t.digit)}</td><td class="n">${esc(t.note || '')}</td></tr>`).join('');
+}
+function renderEnc() {
+  const n = $('n').value.replace(/\D/g, '');
+  if (!n) { $('encDeva').textContent = ''; $('encIast').textContent = 'Enter a number.'; $('encCount').textContent = ''; return; }
+  const e = encodeWith(n, picks);
+  $('encDeva').textContent = e.deva;
+  $('encIast').textContent = `${e.iast}  (units digit first: ${[...n].reverse().join(' ')})`;
+  $('encCount').textContent = `${countEncodings(n).toLocaleString()} spellings with the classical consonants alone. Poets chose the one that made a meaningful phrase.`;
+}
+$('another').addEventListener('click', () => { const n = $('n').value.replace(/\D/g, ''); picks = encodeOptions(n).map((p) => Math.floor(Math.random() * p.options.length)); renderEnc(); });
+$('n').addEventListener('input', () => { picks = []; renderEnc(); });
+$('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('encDeva').textContent); $('copy').textContent = 'Copied'; setTimeout(() => ($('copy').textContent = 'Copy'), 1200); } catch { $('copy').textContent = 'Copy blocked'; } });
+function renderMela() {
+  const name = $('raga').value; const m = melakarta(name);
+  $('mela').textContent = m ?? '—';
+  $('melaNote').textContent = /si[mṃ]h/i.test(name) ? 'Documented exception: the tradition numbers this raga 57.' : (m ? 'first two syllables, read right to left' : '');
+}
+$('raga').addEventListener('input', renderMela);
+$('verse').addEventListener('input', () => render());
+$('variant').addEventListener('change', () => render());
+$('table').innerHTML = DIGIT_SYLLABLES.map((opts, d) => `<div class="dgc"><b>${d}</b><span class="dv">${opts.map((o) => esc(o.deva)).join(' ')}</span>${d === 0 ? ' <span class="small">and vowels alone</span>' : ''}</div>`).join('');
+render(PRESETS[0].what); renderEnc(); renderMela();
+}
+</script>
+</body>
+</html>

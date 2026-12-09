@@ -1,0 +1,70 @@
+# Module 5: Madhava's series for pi with end corrections (antya-samskara)
+
+bibliography:
+  krishnachandran2024a:
+    cite: >-
+      V. N. Krishnachandran, "On Madhava and his correction terms for the Madhava-Leibniz series for pi",
+      arXiv:2405.11134 (2024).
+    url: https://arxiv.org/abs/2405.11134
+    used_for: reference for Yuktidipika 2.271-274 and correction terms F1, F2, F3
+  krishnachandran2024b:
+    cite: >-
+      V. N. Krishnachandran, "Samgamagrama Madhava: An Updated Biography", arXiv:2408.12096.
+    url: https://arxiv.org/abs/2408.12096
+    used_for: modern form of F1, F2, F3
+  ramasubramanian2022:
+    cite: >-
+      K. Ramasubramanian, "The history and historiography of the discovery of calculus in India",
+      ICM 2022 (EMS Press). Slides and chapter.
+    url: https://ems.press/content/book-chapter-files/33358
+    used_for: the series verse (from Yuktidipika), the term antya-samskara
+  sarma_tantrasangraha:
+    cite: K. V. Sarma (ed.), Tantrasangraha of Nilakantha Somayaji with Yuktidipika and Laghuvivrti of Sankara, 1977.
+    url: https://archive.org/details/TantraSangrahaOfNilakantha
+    used_for: >-
+      printed text of Yuktidipika 2.271-274 (print p. 101) and 2.295-296 (p. 103), read 2026-12-06 from the
+      recorded page images (printed pp. 101 and 103).
+
+verses:
+  series_and_second_correction:
+    source: Yuktidipika on Tantrasangraha 2.271-274, sarma_tantrasangraha p. 101 (checked against the page image)
+    text_note: Consult the cited edition for the verse text; it is not reproduced here.
+    note: The verses are quoted by Sankara as an earlier authority; attribution to Madhava is by later tradition.
+    meaning_ours: >-
+      Multiply the diameter by 4. Alternately subtract and add the diameter times 4 divided by 3, 5, 7, ...
+      Where the division stops, take the next even number, halve it: that is the multiplier; its square plus one
+      is the divisor; apply the result of (diameter times 4) times multiplier divided by divisor, with the sign
+      the next term would have had. The circumference so found is accurate; with many divisions, very accurate.
+
+  third_correction:
+    source: Yuktidipika on Tantrasangraha 2.295-296, sarma_tantrasangraha p. 103 (checked against the page image)
+    text_note: Consult the cited edition for the verse text; it is not reproduced here.
+    meaning_ours: >-
+      A still finer correction. At the end, the half of the even number, squared, plus one, is the multiplier.
+      That same, times four, plus one, multiplied by the half of the even number, is the divisor. After the
+      divisions by 3, 5, ..., apply this. With h = (p+1)/2 = n: multiplier n^2 + 1, divisor n(4(n^2+1) + 1)
+      = n(4n^2 + 5), i.e. F3(n) = (n^2+1)/(n(4n^2+5)).
+  nearby_in_print:
+    - "2.298 (p. 103): circumference = diameter x 104348 / 33215 (numerals printed above the word-numbers)."
+    - >-
+      2.299 (p. 103): 355/113 appears (numerals 113 and 355 printed above the words). Relevant to Hayashi et al.'s
+      conjecture that the corrections were found with 355/113: krishnachandran2024a says no documentary evidence
+      was cited; this verse is evidence that the Yuktidipika (16th century) knew the ratio, not that Madhava used it.
+      To read carefully before any claim is made on the page.
+
+modern_form:
+  # pi/4 ~ S(n) + (-1)^n F(n), where S(n) = 1 - 1/3 + ... + (-1)^(n-1)/(2n-1)
+  F1: "1/(4n)"
+  F2: "n/(4n^2+1)"        # the correction in verses 271-274
+  F3: "(n^2+1)/(n(4n^2+5))"  # Yuktidipika 2.295-296, see third_correction
+
+our_identities:
+  # Checked exactly with rational arithmetic (tools) and proved in Lean (lean/GanitaPramana/Madhava.lean).
+  # With p = 2n+1 and M(n) = S(n) + (-1)^n F(n): M(n+1) - M(n) = (-1)^n (1/p - F(n) - F(n+1)).
+  F1: "1/p - F1(n) - F1(n+1) = -1/(p^3 - p)"
+  F2: "1/p - F2(n) - F2(n+1) = 4/(p^5 + 4p)"
+  F3: "(1/p - F3(n) - F3(n+1)) * (p^7 + 7p^5 + 28p^3 - 36p) = -36"
+  status: >-
+    F1 and F2 forms agree with the published bounds (Wikipedia, citing Rajagopal and Rangachari).
+    The F3 form agrees with krishnachandran2024a eq. (35): sthaulya I3(p) = 36/(p^7 + 7p^5 + 28p^3 - 36p),
+    with p = 2n+1 (our expression is -I3). Not new; credit the literature.

@@ -1,0 +1,27 @@
+# JPL Horizons reference values used by tests/astronomy.test.mjs and site/astronomy/
+# Queried 2026-12-06 through https://ssd.jpl.nasa.gov/api/horizons.api (format=text).
+# Ephemeris: DE441. Calendar: mixed Julian/Gregorian (b = BCE). Times: UT.
+# QUANTITIES=31: observer-centred IAU76/80 ecliptic-of-date longitude/latitude, apparent.
+# QUANTITIES=30: TDB-UT in seconds.
+# Query template (one per target):
+#   COMMAND='<id>' CENTER='500@399' TLIST='<jd>' TLIST_TYPE='JD' QUANTITIES='31'
+# Targets: 10 Sun, 301 Moon, 1 Mercury bary, 2 Venus bary, 4 Mars bary, 5 Jupiter bary, 6 Saturn bary.
+# (199 and 299 give the same answers for Mercury and Venus where both exist; the planet centres
+#  499/599/699 have no ephemeris before 1600/1749, so barycentres are used for all ancient dates.)
+# Note: without TLIST_TYPE='JD', Horizons reads small numbers such as 588465.5 as MJD.
+rows:
+  - jd_ut: 588465.5     # b3102-Feb-18 00:00 UT
+    tdb_minus_ut: 76407.615373
+    lon: {sun: 304.6997991, moon: 316.3233820, mercury: 289.9525164, venus: 317.4581700, mars: 301.1618054, jupiter: 317.6398904, saturn: 276.6128875}
+  - jd_ut: 990557.5     # b2001-Jan-01 00:00 UT
+    tdb_minus_ut: 46099.991142
+    lon: {sun: 264.5528487, moon: 306.3291073, mercury: 249.1117308, venus: 222.4702594, mars: 29.8926431, jupiter: 261.0868823, saturn: 75.4628703}
+  - jd_ut: 1721424.5    # 0001-Jan-02 00:00 UT
+    tdb_minus_ut: 10470.897325
+    lon: {sun: 280.4021558, moon: 147.8181316, mercury: 286.2047762, venus: 326.2837875, mars: 11.5261266, jupiter: 189.1925905, saturn: 71.2426478}
+  - jd_ut: 2299160.5    # 1582-Oct-15 00:00 UT
+    tdb_minus_ut: 138.856894
+    lon: {sun: 201.2332364, moon: 65.3474700, mercury: 195.4579681, venus: 167.1335136, mars: 106.1904132, jupiter: 312.3159624, saturn: 334.6482513}
+  - jd_ut: 2451545.0    # 2000-Jan-01 12:00 UT
+    tdb_minus_ut: 64.183903
+    lon: {sun: 280.3689092, moon: 223.3237860, mercury: 271.8892699, venus: 241.5657794, mars: 327.9632921, jupiter: 25.2530736, saturn: 40.3956492}

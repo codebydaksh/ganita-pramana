@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chakravala</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE an observatory notebook: plain numbers, stated errors
+   IDEA two skies on one wheel: the Surya Siddhanta's mean planets and the modern (JPL) sky, for any date from 3102 BCE
+   PICTURE a sidereal zodiac wheel with 27 nakshatra ticks; outer ring modern, inner ring SS mean; a drift chart below
+   COLOUR night indigo ground, palm-leaf cream text, saffron for SS, sky blue for modern
+   TYPE Tiro Devanagari Sanskrit + Hanken Grotesk
+   LAYOUT wheel left, readouts right; date controls on top; then sources, checks, views */
+:root{color-scheme:light dark;--bg:light-dark(#f4ecd8,#0f1220);--band:light-dark(#e6dcc0,#171b2e);--ink:light-dark(#1b1a14,#efe6cc);--soft:light-dark(#5d5640,#b8b094);--card:light-dark(#fffaf0,#1c2136);--rule:light-dark(#d4c8a4,#2f3552);--ss:light-dark(#b8560a,#ffad5c);--mod:light-dark(#1f5fa8,#7fb6ff);--red:light-dark(#b8300f,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.dv{font-family:"Tiro Devanagari Sanskrit",serif}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:26px;line-height:1.15;margin:0 0 12px}
+a{color:var(--red)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:10px}.crumb a{color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:18px}@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}
+.ctl label{display:flex;flex-direction:column;font-size:13px;color:var(--soft);gap:2px}
+.ctl input,.ctl select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:8px;min-height:44px;width:7.5em}
+.ctl input.yr{width:8.5em}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.slider{display:flex;gap:10px;align-items:center;margin-top:10px}.slider input{flex:1;accent-color:var(--ss);min-height:44px}
+.wheel{aspect-ratio:1;width:100%;max-width:620px;margin:0 auto;display:block}
+.tbl{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.tbl td,.tbl th{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left}.tbl td.r,.tbl th.r{text-align:right}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-bottom:12px}.facts div{font-size:13px;color:var(--soft)}.facts b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:8px}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.src li{margin-bottom:10px}.note{font-size:14px;color:var(--soft)}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;font-size:14px;overflow-x:auto}
+.fig{position:relative;height:280px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace;font-size:13px}.ok{color:var(--mod)}</style>
+</head>
+<body>
+<header class="band" style="background:var(--band)"><div class="wrap">
+ <div class="crumb"><a href="../">Ganita Pramana</a> / Module 3</div>
+ <h1>Chakravala: the cyclic method</h1>
+ <p style="max-width:72ch;margin:0">To solve n·x² + 1 = y² in whole numbers, Jayadeva and Bhāskara II (Bījagaṇita, 1150) use a near-miss a² − n·b² = k. In the implemented cyclic rule, start with b = 1 and the positive integer a minimizing |a² − n|; then choose positive m so that k divides a + b·m and |m² − n| is as small as possible, combine, divide, repeat, until k = 1. For n = 61 the answer has ten digits; the method gets there in a handful of steps.</p>
+ <div class="ctl"><label>n (not a square)<input id="n" type="number" min="2" value="61" class="yr"></label><button id="go" aria-pressed="false">Run</button>
+  <button data-n="61" aria-pressed="false">61</button><button data-n="67" aria-pressed="false">67</button><button data-n="103" aria-pressed="false">103</button><button data-n="991" aria-pressed="false">991</button></div>
+ <div class="panel" style="margin-top:16px" aria-live="polite"><div id="sum"></div><div style="overflow-x:auto"><table class="tbl mono" id="tbl"><thead><tr><th>step</th><th class="r">m chosen</th><th class="r">a</th><th class="r">b</th><th class="r">k = a² − n·b²</th></tr></thead><tbody></tbody></table></div></div>
+</div></header>
+<section class="band"><div class="wrap two">
+ <div>
+  <h2>Proved in Lean, for every non-square n &gt; 1</h2>
+  <p><b>Brahmagupta's composition (bhāvanā).</b> (ac + nbd)² − n(ad + bc)² = (a² − nb²)(c² − nd²).</p>
+  <p><b>Why the divisions are exact.</b> If a² − nb² = k, b is prime to k and k divides a + bm, then k also divides m² − n and am + nb.</p>
+  <p><b>One step keeps the equation</b>, and so does any run of steps; so <b>if the method stops at k = 1, the result solves n·x² + 1 = y²</b>. Bhāskara's own examples, n = 61 and n = 67, are checked by running the method inside Lean.</p>
+  <p class="note">lean/GanitaPramana/Chakravala.lean and ChakravalaCoprime.lean, compiled with Lean 4.35.0 and Mathlib (no <code>sorry</code>, no extra axioms). The second file proves that Bhāskara's single test, k divides a + b·m, is enough: a and b never share a factor, so b never shares one with k, and every division in every step comes out whole. Also proved, following Bauval (2014), in seven files (ChakravalaHalting, ChakravalaHalting2, ChakravalaHalting3, ChakravalaLink, ChakravalaChoose, ChakravalaProgram, ChakravalaProgramAll): every step can be run backwards; the computer's choice of m is always Bhāskara's best choice; and <b>the program itself always stops with a² − nb² = 1, for every n &gt; 1 that is not a perfect square</b>. Ties are allowed. If the deterministic raw run first reaches k = −1, Lean proves that its multiplier sequence repeats with every k multiplied by −1, so it reaches k = +1 one lap later. The solution it returns is genuine: b ≠ 0 (ChakravalaNontrivial.lean). Prior work: a Coq proof by T. Aminev (2026, Zenodo 10.5281/zenodo.21204923) shows termination and correctness for a one-sided rule (m just below √n); ours treats Bhāskara's own rule, least |m² − n|, ties included. <b>Also proved: the solution it returns is the least one.</b> Three more files (PellCF, ChakravalaCF, PellMin) show that every state the program visits is a convergent of the continued fraction of √n, that it never skips a convergent of norm ±1, and that every solution of x² − ny² = 1 with y &gt; 0 is a convergent with y at least the returned b. The proof uses whole numbers only. PellFundamental.lean restates the result in Mathlib's own terms: the answer is Mathlib's fundamental solution (<code>Pell.IsFundamental</code>), so a reader need not trust our definition of “least”.</p>
+ </div>
+ <div>
+  <h2>What this adds, and its limits</h2>
+  <p><b>Minimality.</b> The underlying mathematics is classical (Ayyangar, Selenius, Matthews–Robertson–White, and Mitter, HAL hal-04173618v1, Proposition 5.12). Eberl's Isabelle/HOL continued-fraction development already formalizes the relation between continued fractions and fundamental Pell solutions. To our knowledge, the recorded searches have not identified an earlier machine-checked proof that a program implementing the two-sided chakravala rule halts and returns the fundamental Pell solution. See <a href="https://github.com/codebydaksh/ganita-pramana/blob/main/docs/priority/chakravala.md">the priority record</a> for scope and search limitations.</p>
+  <p><b>Limits.</b> The Lean program implements a modern interpretation of the two-sided cyclic rule. It does not take the historical composition shortcuts; it continues until k = +1. Its deterministic implementation resolves ties by a fixed rule. The Lean modules ChakravalaRuns and ChakravalaSteps additionally establish that all admissible raw best-choice runs terminate at the same normalized fundamental solution and that I = T + S with T ≤ I ≤ 2T (T raw transitions, S skipped stages, I first positive Pell stage). These count transitions, not runtime. The proof follows the classical continued-fraction route (Lagrange's descent), in whole numbers.</p>
+ </div>
+</div></section>
+<footer class="band" style="border-top:1px solid var(--rule);font-size:14px;color:var(--soft)"><div class="wrap">Ganita Pramana by codebydaksh. Original code MIT; original text CC BY 4.0. Third-party materials retain their applicable rights.</div></footer>
+<script type="module">
+import { chakravala, fundamental } from '../engine/chakravala.js';
+{
+const $ = (id) => document.getElementById(id);
+function run(nv) {
+  const n = Number(nv); if (!Number.isInteger(n) || n < 2 || n > 1e7) { $('sum').textContent = 'Choose a whole number from 2 to 10,000,000.'; return; }
+  if (Number.isInteger(Math.sqrt(n))) { $('sum').textContent = `${n} is a square: there is no solution with b > 0.`; document.querySelector('#tbl tbody').innerHTML = ''; return; }
+  const r = chakravala(n), f = fundamental(n);
+  $('sum').innerHTML = `<p><b>${n}·${r.b.toLocaleString('en')}² + 1 = ${r.a.toLocaleString('en')}²</b> after ${r.steps.length - 1} steps. ${r.a === f.a ? '<span class="ok">This is the least solution</span> (checked against the continued fraction of √n).' : 'Not the least solution.'}</p>`;
+  document.querySelector('#tbl tbody').innerHTML = r.steps.map((s, i) => `<tr><td>${i}</td><td class="r">${s.m === null ? 'start' : s.m}</td><td class="r">${s.a.toLocaleString('en')}</td><td class="r">${s.b.toLocaleString('en')}</td><td class="r">${s.k}</td></tr>`).join('');
+}
+$('go').addEventListener('click', () => run($('n').value));
+$('n').addEventListener('change', () => run($('n').value));
+document.querySelectorAll('[data-n]').forEach((b) => b.addEventListener('click', () => { $('n').value = b.dataset.n; run(b.dataset.n); }));
+run(61);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+name = "GanitaPramana"
+defaultTargets = ["GanitaPramana"]
+
+# Modules 1-2 use core Lean only. Module 5 (Madhava) uses Mathlib tactics (field_simp, ring).
+# The Mathlib tag must match lean-toolchain. After cloning: `lake exe cache get` then `lake build`.
+[[require]]
+name = "mathlib"
+scm = "git"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "GanitaPramana"

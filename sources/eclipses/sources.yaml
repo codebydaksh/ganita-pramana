@@ -1,0 +1,36 @@
+# Module 9: Aryabhata's lunar eclipses
+aryabhatiya:
+  edition: K. S. Shukla with K. V. Sarma, Aryabhatiya of Aryabhata, INSA, New Delhi, 1976 (scan PDF page = book page + 74)
+  read_2026_12_06:
+    - "Gitika 3-4 (p. 6): revolutions Sun 4320000, Moon 57753336, Earth 1582237500, Moon's apogee 488219, node 232226 (westward); start at Aries, Wednesday sunrise at Lanka"
+    - "Gitika 5 (p. 9): 6 Manus, 27 yugas and 3 quarter-yugas before the Kali Yuga"
+    - "Gitika 7 (p. 15): Earth 1050, Sun 4410, Moon 315 yojanas"
+    - "Gitika 8 (p. 17): Moon's greatest latitude 4 deg 30'"
+    - "Gitika 9 (p. 19): Sun's apogee 78 deg"
+    - "Gitika 10-11 (pp. 22-24): manda epicycles Sun 13.5, Moon 31.5"
+    - "Gitika 12 (p. 29): Rsine differences, identical to the SS table"
+    - "Intro Table 1 (p. lxiv): mean distances Sun 459585, Moon 34377 yojanas (after Bhaskara I)"
+    - "Intro p. xx: mean positions at Kali 3600 (21 March 499, mean noon Ujjayini): Sun 0, Moon 280;48, apogee 35;42, node 352;12 (engine reproduces exactly)"
+    - "Gola 37-44 (pp. 151-156): reference for the geometric model; edition text and translation omitted from the public page"
+  cross_check: W. E. Clark, The Aryabhatiya of Aryabhata, Chicago 1930 (historical comparison)
+nasa:
+  file: nasa_lunar_490_510.json
+  credit: "Eclipse Predictions by Fred Espenak, NASA's GSFC"
+  catalogue_authors: Fred Espenak and Jean Meeus
+simplifications:
+  - Sun and Moon true positions by the manda correction only (as in the text for the luminaries).
+  - Distances scaled by the manda hypotenuse; no parallax; times are for the Ujjain meridian converted to UT.
+results_490_510:
+  umbral_eclipses_predicted: 33 of 33, type (total/partial) right in all 33
+  false_alarms: 1 (501 Jul 16, NASA umbral magnitude -0.0968)
+  timing: RMS 15 min, worst 27 min, mean +13 min (Aryabhata late)
+  magnitude: mean error +0.014, worst 0.105
+other_centuries:   # nasa_lunar_other.json
+  "1-20 CE": 28 of 31 found, kind right 19, false alarms 4, RMS 1.9 h
+  "1001-1020 CE": 32 of 33, kind right 29, false alarms 1, RMS 1.6 h
+  "1501-1520 CE": 25 of 29, kind right 11, false alarms 9, RMS 2.7 h
+solar_490_510:   # nasa_solar_490_510.json; global test (somewhere on Earth), not Aryabhata's local rule
+  found: 50 of 51 (miss 499 Mar 27, magnitude 0.016)
+  central_vs_partial: 49 of 50
+  false_alarms: 1 (503 Jan 14, 0.3 arcmin inside the limit)
+  timing_rms: 15 min

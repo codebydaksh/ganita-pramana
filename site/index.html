@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganita Pramana</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE scholarly collection   IDEA a bound set of palm-leaf manuscripts, one leaf per module
+   PICTURE the stack of leaves, each a module, the finished one inked
+   COLOUR leaf gold, soot ink, vermilion accent   TYPE Tiro Devanagari Sanskrit + Hanken Grotesk
+   LAYOUT title band, then the leaves full width, then the method */
+:root{color-scheme:light dark;--bg:light-dark(#f6ecd2,#17120a);--leaf:light-dark(#dcb766,#3a2c12);--ink:light-dark(#1d1408,#f3e6c4);--soft:light-dark(#5b4a2c,#c8b48a);--red:light-dark(#c2301a,#ff7a5c);--card:light-dark(#fffaf0,#211a0e);--rule:light-dark(#d9c79c,#3d311b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}h2{font-size:26px;margin:0 0 12px}
+.top{background:var(--leaf)}.dv{font-family:"Tiro Devanagari Sanskrit",serif}
+.leaves{display:grid;gap:10px}
+.lf{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.lf b{font-size:24px;color:var(--soft)}.lf.on{border:2px solid var(--ink);background:var(--leaf)}.lf.on b{color:var(--red)}
+.lf .t{font-weight:500}.lf .s{font-size:14px;color:var(--soft)}.st{font-size:14px;white-space:nowrap}
+a.lf:hover{transform:translateX(4px)}a.lf{transition:transform .15s}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:18px}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+ <h1>Ganita Pramana</h1>
+ <p style="max-width:64ch;margin:0">Ancient Indian mathematics and astronomy, rebuilt as working code. Modules cite historical sources, implement documented mathematical rules with stated modern choices, and provide Lean proofs or numerical tests where applicable. Source review is ongoing.</p>
+ <p class="dv" style="font-size:22px;margin:14px 0 0">गणितप्रमाणम्</p>
+</div></header>
+<section class="band"><div class="wrap">
+ <h2>Modules</h2>
+ <div class="leaves" id="leaves"></div>
+</div></section>
+<section class="band" style="background:var(--leaf)"><div class="wrap cols">
+ <div><h2>Source</h2><p>The edition and rule implemented, with source excerpts where appropriate. Variants and exceptions are shown, not hidden.</p></div>
+ <div><h2>Code</h2><p>The algorithm as the text states it. The same engine runs this site and the test suite.</p></div>
+ <div><h2>Check</h2><p>Lean 4 proofs anyone can rebuild, or scores against NASA and JPL data for astronomy.</p></div>
+ <div><h2>Play</h2><p>Every module is interactive: type, drag, scrub, and watch the old rule work.</p></div>
+</div></section>
+<footer class="band"><div class="wrap">By codebydaksh. Original code MIT; original text CC BY 4.0. Third-party materials retain their applicable rights.</div></footer>
+<script>
+{
+const M = [
+  ['Katapayadi', 'Numbers written as words: decoder, encoder, raga numbers', 'katapayadi/', 'Live'],
+  ['Brahmagupta and zero', 'Rules for zero and negatives, checked in Lean', 'brahmagupta/', 'Live'],
+  ['Chakravala', "Bhaskara II's method for Pell's equation: termination, fundamentality, tie-breaking independence and iteration bounds verified in Lean", 'chakravala/', 'Live'],
+  ['Narayana Pandita', 'Magic squares by knight moves and by folding; the cow problem', 'narayana/', 'Live'],
+  ['Madhava and pi', 'Series with end corrections, raced against Leibniz', 'madhava/', 'Live'],
+  ['Shyenachiti', 'The falcon altar of the Sulba Sutras, every layer checked', '', 'Planned'],
+  ['Astronomy core', 'Two skies: Surya Siddhanta mean planets against JPL, any date from 3102 BCE', 'astronomy/', 'Live'],
+  ['Surya Siddhanta sky', 'The full method of the text against the real sky, 3102 BCE to now', 'surya-siddhanta/', 'Live'],
+  ['Aryabhata eclipses', 'The Aryabhatiya method against NASA\'s catalogue', 'aryabhata-eclipses/', 'Live'],
+  ['Nilakantha orrery', 'His Mercury and Venus: the geometry, the numbers, and an honest test', 'nilakantha/', 'Live'],
+];
+document.getElementById('leaves').innerHTML = M.map(([t, s, href, st], i) => {
+  const inner = `<b>${i + 1}</b><div><div class="t">${t}</div><div class="s">${s}</div></div><span class="st">${st}</span>`;
+  return href ? `<a class="lf on" href="${href}">${inner}</a>` : `<div class="lf">${inner}</div>`;
+}).join('');
+}
+</script>
+</body>
+</html>

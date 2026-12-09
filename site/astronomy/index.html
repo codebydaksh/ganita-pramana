@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astronomy core: two skies</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE an observatory notebook: plain numbers, stated errors
+   IDEA two skies on one wheel: the Surya Siddhanta's mean planets and the modern (JPL) sky, for any date from 3102 BCE
+   PICTURE a sidereal zodiac wheel with 27 nakshatra ticks; outer ring modern, inner ring SS mean; a drift chart below
+   COLOUR night indigo ground, palm-leaf cream text, saffron for SS, sky blue for modern
+   TYPE Tiro Devanagari Sanskrit + Hanken Grotesk
+   LAYOUT wheel left, readouts right; date controls on top; then sources, checks, views */
+:root{color-scheme:light dark;--bg:light-dark(#f4ecd8,#0f1220);--band:light-dark(#e6dcc0,#171b2e);--ink:light-dark(#1b1a14,#efe6cc);--soft:light-dark(#5d5640,#b8b094);--card:light-dark(#fffaf0,#1c2136);--rule:light-dark(#d4c8a4,#2f3552);--ss:light-dark(#b8560a,#ffad5c);--mod:light-dark(#1f5fa8,#7fb6ff);--red:light-dark(#b8300f,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.dv{font-family:"Tiro Devanagari Sanskrit",serif}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:26px;line-height:1.15;margin:0 0 12px}
+a{color:var(--red)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:10px}.crumb a{color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:18px}@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}
+.ctl label{display:flex;flex-direction:column;font-size:13px;color:var(--soft);gap:2px}
+.ctl input,.ctl select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:8px;min-height:44px;width:7.5em}
+.ctl input.yr{width:8.5em}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.slider{display:flex;gap:10px;align-items:center;margin-top:10px}.slider input{flex:1;accent-color:var(--ss);min-height:44px}
+.wheel{aspect-ratio:1;width:100%;max-width:620px;margin:0 auto;display:block}
+.tbl{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.tbl td,.tbl th{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left}.tbl td.r,.tbl th.r{text-align:right}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-bottom:12px}.facts div{font-size:13px;color:var(--soft)}.facts b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:8px}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.src li{margin-bottom:10px}.note{font-size:14px;color:var(--soft)}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;font-size:14px;overflow-x:auto}
+.fig{position:relative;height:280px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="background:var(--band)"><div class="wrap">
+ <div class="crumb"><a href="../">Ganita Pramana</a> / Module 7 of 10</div>
+ <h1>Two skies, one wheel</h1>
+ <p style="max-width:70ch;margin:0">The Sūrya Siddhānta counts days from the start of the Kali Yuga, midnight at Ujjayinī, 18 February 3102 BCE, and turns that count into planet positions with whole-number revolution counts. Its day starts at Ujjain midnight, which is 18:57 UT the evening before. Pick any date: the inner ring shows where the Siddhānta puts the mean planets, the outer ring where they really were (JPL elements, checked against NASA JPL Horizons).</p>
+ <div class="ctl" role="group" aria-label="Date and time">
+  <label>Year (−3101 = 3102 BCE)<input class="yr" id="y" type="number" value="-3101" step="1"></label>
+  <label>Month<input id="m" type="number" min="1" max="12" value="2"></label>
+  <label>Day<input id="d" type="number" min="1" max="31" value="17"></label>
+  <label>Hour UT<input id="h" type="number" min="0" max="23.99" step="0.25" value="18.95"></label>
+  <label>Frame<select id="frame"><option value="sidereal">Sidereal (Lahiri)</option><option value="tropical">Tropical</option></select></label>
+ </div>
+ <div class="ctl" role="group" aria-label="Presets">
+  <button data-p="kali" aria-pressed="true">Kali Yuga begins</button>
+  <button data-p="arya" aria-pressed="false">Aryabhata, 3600 Kali years (499 CE)</button>
+  <button data-p="j2000" aria-pressed="false">1 Jan 2000</button>
+  <button data-p="now" aria-pressed="false">Now</button>
+ </div>
+ <div class="slider"><label for="scrub" class="note">Scrub days</label><input id="scrub" type="range" min="-400" max="400" value="0"><span id="scrubv" class="note" style="min-width:6em;text-align:right">+0 d</span></div>
+ <div class="grid">
+  <div class="panel">
+   <svg id="wheel" class="wheel" viewBox="-310 -310 620 620" role="img" aria-label="Zodiac wheel with the Surya Siddhanta mean planets on the inner ring and the modern positions on the outer ring"></svg>
+   <div class="key"><span><span class="dot" style="background:var(--mod)"></span>Modern (JPL), apparent</span><span><span class="dot" style="background:var(--ss)"></span>Sūrya Siddhānta, mean</span></div>
+  </div>
+  <div class="panel" aria-live="polite">
+   <div class="facts" id="facts"></div>
+   <table class="tbl"><thead><tr><th>Body</th><th class="r">SS mean</th><th class="r">Modern</th><th class="r">Gap</th></tr></thead><tbody id="rows"></tbody></table>
+   <p class="note" id="foot"></p>
+   <p class="note">Eras: Vikram Samvat and Śaka in the pañcāṅga year change at Chaitra Śukla Pratipadā, the new moon before the Sun enters Meṣa (Lahiri); the Gujarati Vikram year changes at the new moon before Vṛścika (after Dīpāvalī). The official Indian national calendar starts on 22 March (21 in leap years). Shown from 1 CE; intercalary months are not treated specially, and the exact civil day can differ by one from local pañcāṅgas, which go by sunrise.</p>
+  </div>
+ </div>
+</div></header>
+
+<section class="band"><div class="wrap two">
+ <div>
+  <h2>The numbers the text gives</h2>
+  <p>Sūrya Siddhānta 1.29–34 and 1.37 (Burgess 1860): sidereal revolutions in one Mahāyuga of 4,320,000 years.</p>
+  <table class="tbl"><tbody>
+   <tr><td>Sun; mean Mercury and Venus</td><td class="r">4,320,000</td></tr>
+   <tr><td>Moon</td><td class="r">57,753,336</td></tr>
+   <tr><td>Mars</td><td class="r">2,296,832</td></tr>
+   <tr><td>Mercury's śīghra (its own orbit)</td><td class="r">17,937,060</td></tr>
+   <tr><td>Jupiter</td><td class="r">364,220</td></tr>
+   <tr><td>Venus's śīghra</td><td class="r">7,022,376</td></tr>
+   <tr><td>Saturn</td><td class="r">146,568</td></tr>
+   <tr><td>Moon's apogee</td><td class="r">488,203</td></tr>
+   <tr><td>Moon's node (backwards)</td><td class="r">232,238</td></tr>
+   <tr><td>Civil days (1.37)</td><td class="r">1,577,917,828</td></tr>
+  </tbody></table>
+  <p>Mean longitude = 360° × revolutions × days elapsed ÷ civil days, plus the position at the epoch. The epoch positions are not typed in: from the end of creation to the Kali Yuga the text counts 452¾ Mahāyugas (1.45–47), and whole revolutions over that span leave every planet at 0°, the Moon's apogee at 90° and its node at 180°, the values the commentators give.</p>
+  <p class="note">The Khaṇḍakhādyaka and Varāhamihira's version of the old Sūrya Siddhānta use 1,577,917,800 civil days; the surviving text has 28 more. This page uses the surviving text.</p>
+ </div>
+ <div>
+  <h2>How far the mean planets drift</h2>
+  <p>The Siddhānta's sidereal year is 1,577,917,828 ÷ 4,320,000 = 365.258756 days, about 3.4 minutes longer than the modern sidereal year. Below: SS mean longitude minus modern mean longitude (Lahiri frame), Sun and Moon, from 3102 BCE to 2100 CE.</p>
+  <div class="panel"><div class="fig"><svg id="drift" role="img" aria-label="Difference between Surya Siddhanta and modern mean longitudes of the Sun and Moon over time"></svg></div>
+  <div class="key"><span><span class="dot" style="background:var(--ss)"></span>Sun</span><span><span class="dot" style="background:var(--mod)"></span>Moon</span></div></div>
+  <p class="note">The slope is a property of the text and does not depend on the frame. Where the lines cross zero does depend on the frame: Lahiri's zero point was itself chosen in 1955, so a crossing near the present day is partly built in. A frame-free test (planet minus Sun) comes with module 8.</p>
+ </div>
+</div></section>
+
+<section class="band" style="background:var(--band)"><div class="wrap two">
+ <div>
+  <h2>The Kali Yuga epoch</h2>
+  <p>The Siddhānta's epoch is midnight on the meridian of Ujjayinī between days 588,465 and 588,466 of the Julian Period, 17/18 February 3102 BCE (Burgess, note to 1.45–47). Āryabhaṭa relates his age to the elapsed years.</p>
+  <p>Āryabhaṭīya 3.10 connects the author’s age of 23 to 3,600 elapsed years (Shukla and Sarma, INSA 1976, p. 95). The editors put that moment at mean noon at Ujjayinī, 21 March 499 CE. Counting 3,600 Siddhānta years from the epoch lands on 21 March 499 CE, and the test suite checks this.</p>
+  <p>Was there a real conjunction of all the planets that night? The model and the cited Horizons comparison indicate no exact conjunction. Sun, Moon and the five planets were spread over about 41° of sky, with Saturn the outlier. Burgess says the same: the planets were only approximately together, and an exact conjunction never happened. The traditional epoch is a computed starting point, not an observed alignment. That is a claim about the sky, not about the Yuga, and it is the only kind of claim this site can test.</p>
+ </div>
+ <div>
+  <h2>Checked against NASA JPL Horizons</h2>
+  <p>Geocentric apparent ecliptic longitude of date, DE441, at five instants from 3102 BCE to 2000 CE. Errors of this page's engine, in arcseconds (1° = 3600″):</p>
+  <div style="overflow-x:auto"><table class="tbl" id="chk" style="font-size:14px"><thead><tr><th>Date</th><th class="r">Sun</th><th class="r">Moon</th><th class="r">Me</th><th class="r">Ve</th><th class="r">Ma</th><th class="r">Ju</th><th class="r">Sa</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Jupiter and Saturn errors match JPL's own stated limits for these elements (600″ and 1000″ heliocentric). The Moon uses the 59 largest longitude terms of ELP-2000/82 as tabulated by Meeus. ΔT (Earth's slowing spin) is Espenak and Meeus; at 3102 BCE it is about 21 hours, uncertain by an hour or more, which moves the Moon by about half a degree an hour. The table uses Horizons' own ΔT so that only the planet theory is tested.</p>
+<pre><code>node --test tests/astronomy.test.mjs</code></pre>
+  <h2>Sources</h2>
+  <ul class="src">
+   <li>E. Burgess (tr.), "Translation of the Sûrya-Siddhânta", JAOS 6 (1860). <a href="https://archive.org/details/jstor-592174">archive.org</a>. Revolution numbers, civil days, the epoch.</li>
+   <li>JPL Solar System Dynamics, <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Approximate Positions of the Planets</a>, Tables 2a, 2b.</li>
+   <li>JPL <a href="https://ssd.jpl.nasa.gov/horizons/">Horizons</a> (DE441), queried 6 December 2026; queries in <code>sources/astronomy/horizons.yaml</code>.</li>
+   <li>J. Meeus, Astronomical Algorithms, 2nd ed. (1998), ch. 7, 21, 22, 47.</li>
+   <li>F. Espenak, J. Meeus, Five Millennium Canon of Solar Eclipses (NASA, 2006): ΔT polynomials.</li>
+   <li>K. S. Shukla and K. V. Sarma (eds.), Āryabhaṭīya of Āryabhaṭa, INSA, New Delhi, 1976, p. 95 (Kālakriyā 10).</li>
+   <li>Report of the Calendar Reform Committee (CSIR, 1955): Lahiri zero point, 23°15′00″ on 21 March 1956.</li>
+  </ul>
+ </div>
+</div></section>
+<footer class="band" style="border-top:1px solid var(--rule);font-size:14px;color:var(--soft)"><div class="wrap">Ganita Pramana by codebydaksh. Original code MIT; original text CC BY 4.0. Third-party materials retain their applicable rights.</div></footer>
+
+<script type="module">
+import * as A from '../engine/astronomy.js';
+{
+const $ = (id) => document.getElementById(id);
+const NAMES = { sun: 'Sun', moon: 'Moon', mercury: 'Mercury', venus: 'Venus', mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn' };
+const ABBR = { sun: 'Su', moon: 'Mo', mercury: 'Me', venus: 'Ve', mars: 'Ma', jupiter: 'Ju', saturn: 'Sa' };
+// SS mean planet for each modern body (Mercury and Venus: the mean planet moves with the Sun)
+const SSKEY = { sun: 'sun', moon: 'moon', mercury: 'sun', venus: 'sun', mars: 'mars', jupiter: 'jupiter', saturn: 'saturn' };
+const RASHI = ['Meṣa', 'Vṛṣabha', 'Mithuna', 'Karka', 'Siṃha', 'Kanyā', 'Tulā', 'Vṛścika', 'Dhanu', 'Makara', 'Kumbha', 'Mīna'];
+const NAK = ['Aśvinī', 'Bharaṇī', 'Kṛttikā', 'Rohiṇī', 'Mṛgaśirā', 'Ārdrā', 'Punarvasu', 'Puṣya', 'Āśleṣā', 'Maghā', 'P.Phalgunī', 'U.Phalgunī', 'Hasta', 'Citrā', 'Svātī', 'Viśākhā', 'Anurādhā', 'Jyeṣṭhā', 'Mūla', 'P.Āṣāḍhā', 'U.Āṣāḍhā', 'Śravaṇa', 'Dhaniṣṭhā', 'Śatabhiṣā', 'P.Bhādrapadā', 'U.Bhādrapadā', 'Revatī'];
+const fmt = (x) => { const d = Math.floor(x), m = Math.floor((x - d) * 60); return `${d}°${String(m).padStart(2, '0')}′`; };
+const KALI_UT = A.KALI_JD - A.UJJAIN_LON / 360; // Ujjain midnight in UT
+const PRESETS = {
+  kali: () => KALI_UT,
+  arya: () => KALI_UT + 3600 * A.SS_CIVIL_DAYS / A.SS_REVOLUTIONS.sun,
+  j2000: () => 2451545.0,
+  now: () => 2440587.5 + Date.now() / 86400000,
+};
+let baseJD = PRESETS.kali();
+
+function setInputs(jd) {
+  const { y, m, d } = A.calendarFromJD(jd);
+  const day = Math.floor(d);
+  $('y').value = y; $('m').value = m; $('d').value = day; $('h').value = ((d - day) * 24).toFixed(2);
+}
+function readInputs() {
+  const y = +$('y').value, m = +$('m').value, d = +$('d').value, h = +$('h').value;
+  return A.jdFromCalendar(y, m, d + h / 24);
+}
+
+function polar(r, lon) { const a = (180 - lon) * Math.PI / 180; return [r * Math.cos(a), -r * Math.sin(a)]; } // 0 deg at left, counter-clockwise
+function drawWheel(ss, mod, frame) {
+  let s = `<circle r="290" fill="none" stroke="var(--rule)"/><circle r="250" fill="none" stroke="var(--rule)"/><circle r="170" fill="none" stroke="var(--rule)"/><circle r="110" fill="none" stroke="var(--rule)" stroke-dasharray="3 5"/>`;
+  for (let i = 0; i < 12; i++) {
+    const [x1, y1] = polar(250, i * 30), [x2, y2] = polar(290, i * 30); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--rule)"/>`;
+    const [tx, ty] = polar(270, i * 30 + 15); s += `<text x="${tx}" y="${ty + 4}" text-anchor="middle" font-size="12" fill="var(--soft)">${RASHI[i]}</text>`;
+  }
+  if (frame === 'sidereal') for (let i = 0; i < 27; i++) { const [x1, y1] = polar(244, i * 360 / 27), [x2, y2] = polar(250, i * 360 / 27); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--soft)"/>`; }
+  const place = (lons, r, col, filled) => {
+    const items = Object.entries(lons).sort((a, b) => a[1] - b[1]);
+    const used = [];
+    for (const [k, lon] of items) {
+      let rr = r; while (used.some((u) => Math.abs(A.angDiff(u.lon, lon)) < 7 && u.r === rr)) rr -= 28;
+      used.push({ lon, r: rr });
+      const [x, y] = polar(rr, lon), [x0, y0] = polar(r + 10, lon);
+      s += `<line x1="${x0}" y1="${y0}" x2="${x}" y2="${y}" stroke="${col}" stroke-opacity=".5"/>`;
+      s += `<circle cx="${x}" cy="${y}" r="13" fill="${filled ? col : 'var(--card)'}" stroke="${col}" stroke-width="2.5"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${filled ? 'var(--card)' : col}">${ABBR[k] || k}</text>`;
+    }
+  };
+  place(mod, 225, 'var(--mod)', true);
+  place(ss, 145, 'var(--ss)', false);
+  const [x0, y0] = polar(296, 0);
+  s += `<text x="${x0 - 4}" y="${y0 - 6}" text-anchor="end" font-size="11" fill="var(--soft)">0°</text>`;
+  $('wheel').innerHTML = s;
+}
+
+function render() {
+  const jdUT = readInputs() + (+$('scrub').value);
+  const frame = $('frame').value;
+  const jdTT = A.jdTTfromUT(jdUT);
+  const dT = (jdTT - jdUT) * 86400;
+  const Ah = A.ahargana(jdUT);
+  const ay = A.lahiri(jdTT, 'true');
+  const sky = A.modernSky(jdTT, { frame });
+  const shift = frame === 'tropical' ? ay : 0; // SS longitudes are sidereal; show them in the chosen frame
+  const ss = {}, mod = {};
+  for (const b of A.MODERN_BODIES) { mod[b] = sky[b].lon; }
+  for (const b of ['sun', 'moon', 'mars', 'jupiter', 'saturn']) ss[b] = A.norm360(A.ssMeanLongitude(b, Ah) + shift);
+  drawWheel(ss, mod, frame);
+  const cal = A.calendarFromJD(jdUT);
+  const kaliYear = Math.floor(Ah / (A.SS_CIVIL_DAYS / A.SS_REVOLUTIONS.sun));
+  $('facts').innerHTML = [
+    ['Date (UT)', `${Math.floor(cal.d)} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][cal.m - 1]} ${A.yearLabel(cal.y)}`],
+    ['Julian Day', jdUT.toFixed(3)],
+    ['Ahargana (civil days of Kali)', Ah >= 0 ? Math.floor(Ah).toLocaleString('en') : 'before epoch'],
+    ['Kali years elapsed (SS)', kaliYear >= 0 ? kaliYear.toLocaleString('en') : '—'],
+    ['ΔT', `${(dT / 3600).toFixed(2)} h`],
+    ['Lahiri ayanāṃśa', `${ay.toFixed(2)}°`],
+    ...(cal.y >= 1 ? (() => { const e = A.eras(jdUT); return [
+      ['Vikram Samvat (Chaitrādi)', e.vikramChaitradi],
+      ['Śaka (Śālivāhana)', e.shaka],
+      ['Vikram Samvat (Kārttikādi, Gujarat)', e.vikramKartikadi],
+      ['Indian national calendar (Śaka)', e.nationalSaka],
+    ]; })() : []),
+  ].map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('');
+  const sidMod = A.modernSky(jdTT, { frame: 'sidereal' });
+  $('rows').innerHTML = A.MODERN_BODIES.map((b) => {
+    const s = A.ssMeanLongitude(SSKEY[b], Ah), m = sidMod[b].lon;
+    const nak = NAK[Math.floor(m / (360 / 27))];
+    return `<tr><td>${NAMES[b]}<div class="note">${nak}</div></td><td class="r">${fmt(A.norm360(s + shift))}</td><td class="r">${fmt(A.norm360(m + shift))}</td><td class="r">${A.angDiff(s, m).toFixed(1)}°</td></tr>`;
+  }).join('');
+  const spread = A.spread(A.MODERN_BODIES.map((b) => mod[b]));
+  $('foot').textContent = `Real sky: all seven within ${spread.toFixed(1)}°. Gaps are large for Moon, Mercury, Venus and Mars because the SS mean planet leaves out the equation of centre and the śīghra correction; those come with module 8 (Surya Siddhanta sky) and need the chapter 2 verses. Nakshatra shown is the modern (Lahiri) one.`;
+  $('scrubv').textContent = `${+$('scrub').value >= 0 ? '+' : ''}${$('scrub').value} d`;
+}
+
+document.querySelectorAll('[data-p]').forEach((btn) => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  baseJD = PRESETS[btn.dataset.p](); setInputs(baseJD); $('scrub').value = 0; render();
+}));
+['y', 'm', 'd', 'h', 'frame'].forEach((id) => $(id).addEventListener('change', () => { document.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', 'false')); render(); }));
+$('scrub').addEventListener('input', render);
+setInputs(baseJD); render();
+
+// drift chart: SS mean minus modern mean (Lahiri), Sun and Moon
+const years = []; for (let y = -3100; y <= 2100; y += 25) years.push(y);
+const series = years.map((y) => {
+  const jdUT = A.jdFromCalendar(y, 3, 21), tt = A.jdTTfromUT(jdUT), T = (tt - 2451545) / 36525, ay = A.lahiri(tt);
+  const Ah = A.ahargana(jdUT);
+  return {
+    y,
+    sun: A.angDiff(A.ssMeanLongitude('sun', Ah), A.norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T - ay)),
+    moon: A.angDiff(A.ssMeanLongitude('moon', Ah), A.norm360(A.moonArguments(T).Lp - ay)),
+  };
+});
+function drawDrift() {
+  const svg = $('drift'); const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const L = 40, B = 28, T = 12, R = 10, ymin = -2, ymax = 12;
+  const X = (y) => L + (y + 3100) / 5200 * (W - L - R), Y = (v) => T + (ymax - v) / (ymax - ymin) * (H - T - B);
+  let s = '';
+  for (let v = ymin; v <= ymax; v += 2) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)" ${v === 0 ? 'stroke-width="2"' : ''}/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--soft)">${v}°</text>`;
+  for (const y of [-3000, -2000, -1000, 0, 1000, 2000]) s += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--soft)">${y < 0 ? -y + ' BCE' : y === 0 ? '1 BCE' : y}</text>`;
+  for (const [k, col] of [['sun', 'var(--ss)'], ['moon', 'var(--mod)']]) s += `<polyline fill="none" stroke="${col}" stroke-width="3" points="${series.map((p) => `${X(p.y)},${Y(p[k])}`).join(' ')}"/>`;
+  svg.innerHTML = s;
+}
+new ResizeObserver(drawDrift).observe($('drift')); drawDrift();
+
+// Horizons check table (same data as tests/astronomy.test.mjs)
+const H = [
+  ['3102 BCE Feb 18', 588465.5, 76407.615373, [304.6997991, 316.3233820, 289.9525164, 317.4581700, 301.1618054, 317.6398904, 276.6128875]],
+  ['2001 BCE Jan 1', 990557.5, 46099.991142, [264.5528487, 306.3291073, 249.1117308, 222.4702594, 29.8926431, 261.0868823, 75.4628703]],
+  ['1 CE Jan 2', 1721424.5, 10470.897325, [280.4021558, 147.8181316, 286.2047762, 326.2837875, 11.5261266, 189.1925905, 71.2426478]],
+  ['1582 Oct 15', 2299160.5, 138.856894, [201.2332364, 65.3474700, 195.4579681, 167.1335136, 106.1904132, 312.3159624, 334.6482513]],
+  ['2000 Jan 1 12h', 2451545.0, 64.183903, [280.3689092, 223.3237860, 271.8892699, 241.5657794, 327.9632921, 25.2530736, 40.3956492]],
+];
+document.querySelector('#chk tbody').innerHTML = H.map(([lab, jd, dt, ref]) => {
+  const sky = A.modernSky(jd + dt / 86400);
+  return `<tr><td>${lab}</td>${A.MODERN_BODIES.map((b, i) => `<td class="r">${Math.round(Math.abs(A.angDiff(sky[b].lon, ref[i])) * 3600)}</td>`).join('')}</tr>`;
+}).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "title": "Ganita Pramana: ancient Indian mathematics and astronomy, rebuilt and verified",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "codebydaksh"
+    }
+  ],
+  "description": "Website and Lean 4 library on Indian mathematics and astronomy (Lean 4.35.0, Mathlib v4.35.0). Machine-checked halting, correctness and fundamentality for arbitrary admissible runs of the two-sided cyclic chakravala rule without composition shortcuts; exact transition-count bounds; and the exact count of 384 pandiagonal 4x4 magic squares on 1..16. Original software: MIT; original explanatory content and original data compilations: CC BY 4.0, subject to third-party notices. Source: https://github.com/codebydaksh/ganita-pramana.",
+  "license": "MIT",
+  "keywords": [
+    "chakravala",
+    "Pell equation",
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "history of mathematics",
+    "Bhaskara II",
+    "Narayana Pandita"
+  ]
+}

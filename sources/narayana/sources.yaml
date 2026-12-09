@@ -1,0 +1,156 @@
+# Module 4: Narayana Pandita's magic squares (Ganitakaumudi, 1356, chapter 14: Bhadraganita)
+
+bibliography:
+  jawalgekar_et_al:
+    cite: >-
+      P. Jawalgekar, D. G. Sooryanarayan and K. Ramasubramanian, "Ganitakaumudi of Narayana Pandita",
+      Bhavana (magazine article on the turagagati method).
+    url: https://bhavana.org.in/ga%E1%B9%87itakaumudi-of-naraya%E1%B9%87a-pa%E1%B9%87%E1%B8%8Dita/
+    used_for: verses 14.10-14.12 (IAST), the knight's-move algorithm R.1-R.8, the count 16 x 24 = 384
+  reddy_et_al2024:
+    cite: >-
+      M. Varuneshwar Reddy, D. G. Sooryanarayan and K. Ramasubramanian, "Turagagati method for 4 x 4
+      pandiagonal magic squares by Narayana Pandita", Indian Journal of History of Science 59 (2024) 123-142,
+      doi:10.1007/s43539-024-00127-2. Quotes 14.10-14.12 in Devanagari and IAST (section 4.1, p. 130).
+    url: https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/01-43539_2024_127_OnlinePDF123-142.pdf
+    used_for: >-
+      Peer-reviewed version of the turagagati algorithm; Devanagari of 14.10-14.12 (PDF text layer
+      is font-corrupted: read from the page image).
+  sridharan_srinivas2012:
+    cite: >-
+      R. Sridharan and M. D. Srinivas, "Folding method of Narayana Pandita for the construction of
+      samagarbha and visama magic squares", Indian Journal of History of Science 47 (2012).
+    used_for: the folding (samputa-vidhi) method; proof that it gives pandiagonal squares for samagarbha orders
+  namaste_franklin:
+    cite: "\"Namaste Franklin, from the magic squares of Narayana Pandita\", arXiv:2108.08915."
+    url: https://arxiv.org/abs/2108.08915
+    used_for: >-
+      Explicit construction steps and the 8x8 square N1 (its Table 1 has a typo at row 3, col 6: 5 for 15).
+  kusuba1993:
+    cite: >-
+      T. Kusuba, Combinatorics and Magic Squares in India: A Study of Narayana Pandita's Ganitakaumudi,
+      chapters 13-14, PhD thesis, Brown University, 1993.
+    used_for: critical edition of chapters 13-14 (to obtain)
+  singh2002:
+    cite: P. Singh, "The Ganita Kaumudi of Narayana Pandita, Chapter XIV", Ganita Bharati 24 (2002).
+    used_for: English translation of chapter 14 (to obtain)
+  dvivedi1942:
+    cite: Ganita Kaumudi, ed. Padmakara Dvivedi, Princess of Wales Sarasvati Bhavana Texts, Benares, 1936/1942.
+    url: https://archive.org/details/ganithakoumudipa015625mbp
+    used_for: printed Sanskrit text, part II (chapters 13-14) (to check verse readings)
+
+classification: # as summarised by jawalgekar_et_al
+  samagarbha: order 4k
+  visamagarbha: order 4k+2
+  visama: odd order
+
+verses_turagagati:
+  source: Ganitakaumudi 14.10-14.12. CHECKED 2026-12-06 against the scan of dvivedi1942 (Part II), pp. 358-359
+    (low-resolution page images; compared with the cited secondary reading).
+  devanagari_dvivedi1942: |
+    चतुरङ्गतुरगगत्या द्वौ द्वौ श्रेढीसमुद्भवावङ्कौ ।
+    न्यस्य क्रमोत्क्रमेण च कोष्ठैक्यैकान्तरेण च तौ ॥१०॥
+    सव्यासव्यतुरङ्गमरीत्या कोष्ठान् प्रपूरयेदङ्कैः ।
+    समगर्भे षोडशगृहभद्रे प्रोक्तो विधिश्चायम् ॥११॥
+    तिर्यक्कोष्ठगतानामूर्ध्वस्थानां च कर्णगानां च ।
+    अङ्कानां संयोगः पृथग्मिथो जायते तुल्यः ॥१२॥
+  meaning: >-
+    Place the numbers of the progression two at a time by the chess knight's move, to the left and right,
+    filling the cells; this rule is stated for the 16-cell samagarbha square. The sums of the numbers in
+    rows, columns and diagonals (including broken diagonals) are separately equal.
+
+verses_folding:
+  source: Ganitakaumudi 14.24-14.29 (samagarbha samputa-vidhi). Read 2026-12-06 from the scan of dvivedi1942,
+    pp. 373-375 (low resolution). Records two textual readings ("समगर्भे द्वे कार्ये", "भद्रमिता");
+    the previously uncertain line (end of 14.28) is complete in print.
+  devanagari_dvivedi1942: |
+    समगर्भे द्वे कार्ये छादकसंज्ञं तयोर्भवेदेकम् ॥२४॥
+    छाद्याभिधानमन्यत् करसंपुटवच्च संपुटो ज्ञेयः ।
+    इष्टादीष्टचयाङ्का भद्रमिता मूलपङ्क्तिसंज्ञाया ॥२५॥
+    तद्वदभीप्सितमुखचयपङ्क्तिश्चान्या पराख्या स्यात् ।
+    मूलाख्यपङ्क्तियोगोनितं फलं परसमाससंभक्तम् ॥२६॥
+    लब्धहता परपङ्क्तिर्गुणजाख्या सा भवेत् पङ्क्तिः ।
+    मूलगुणाख्ये पङ्क्ती ये ते भद्रार्धतस्तु परिवृत्ते ॥२७॥
+    ऊर्ध्वस्थितैस्तदङ्कैश्छादकसंछाद्ययोः पृथग् यानि ।
+    तिर्यक्कोष्ठान्याद्येऽन्यतरस्मिन्नूर्ध्वगानि कोष्ठानि ॥२८॥
+    भद्रस्यार्धं क्रमगैरुत्क्रमगैः पूरयेदर्धम् ।
+    भद्राणामिह संपुटविधिरुक्तो नृहरितनयेन ॥२९॥
+  verse_numbers_note: >-
+    Checked 2026-12-06 on the recorded page images: ॥२४॥ on p. 373; ॥२५॥ ॥२६॥ ॥२७॥ on p. 374;
+    ॥२८॥ ॥२९॥ on p. 375. Corrections to our earlier reading: 25 ends "मूलपङ्क्तिसंज्ञाया" (not "संज्ञा स्यात्"),
+    26 ends "परसमाससंभक्तम्" (not "परसमासत-").
+  printed_example: >-
+    p. 375: two 4x4 examples with sums 40 and 64. For 40: mula 1,2,3,4, para 0,1,2,3, (40-10)/6 = 5, guna 0,5,10,15.
+    Chadya rows 2323/1414/3232/4141, chadaka rows 5,0,10,15 / 10,15,5,0 (repeating). The printed result
+    17 13 2 8 / 1 9 16 14 / 18 12 3 7 / 4 6 19 11 is chadya plus the chadaka turned over left-to-right (palms
+    folded together). It is pandiagonal with sum 40 (tests/narayana.test.mjs).
+  later_pages: >-
+    p. 379: verses 30-31 (another method for orders 8, 12, ... built from 4x4 squares), 8x8 square with sum 260.
+    p. 380: two 8x8 examples. p. 381: example verse 8 (4x8 rectangles), then the visamagarbha (n = 4k+2,
+    singly even) rule: verses 32-36, pp. 381-382, ending "विधिर्नारायणोदितः ॥३६॥". The odd-order rule
+    ("पङ्क्ती मूलगुणाख्ये स्तः", about 14.41-42) is NOT on pp. 370-382; it comes after p. 382.
+  meaning_ours: >-
+    For a samagarbha square make two squares: one called chadaka (cover), the other chadya (covered); they are
+    folded together like the palms of the hands (samputa). A progression with chosen first term and difference,
+    as many terms as the order, is the mula-pankti; another with chosen first term and difference is the para-pankti.
+    The desired sum minus the sum of the mula-pankti, divided by the sum of the para-pankti, multiplies the
+    para-pankti to give the guna-pankti. The mula and guna rows are turned round at half their length ...
+    half the square is filled with numbers in order, half in reverse order. This samputa rule for magic squares
+    was stated by the son of Nrhari [Narayana].
+  note: the general form (any first term, difference and target sum) is what Narayana states; our engine uses
+    the standard case mula = 1..n, guna = 0, n, ..., (n-1)n, which gives the sum n(n^2+1)/2.
+
+cow_problem:
+  source: >-
+    Ganitakaumudi Part I (Dvivedi 1936), chapter 3 (sredhi-vyavahara), printed p. 126; worked solution p. 127.
+    Checked 2026-12-06 against the page images of in.ernet.dli.2015.326561.
+    The print gives no verse numbers here; "rule 22, example 16" are the numbers used in the Bhavana article.
+    The half verse in brackets is supplied by the editor: his footnote says the half verse is missing
+    (त्रुटिरस्ति) and that his reconstruction from the worked example is for the learned to judge.
+    Chapter 13 (Bhavana) was a mis-location; the passage is in Part I, chapter 3.
+  rule_22: |
+    अब्दास्तर्ण्यब्दोनाः पृथक्पृथक् यावदल्पतां यान्ति ।
+    तानि क्रमशश्चैकादिकवाराणां पदानि स्युः ॥
+    [Editorial reconstruction omitted; see Dvivedi 1936, p. 126.]
+  example_16: |
+    प्रतिवर्षं गौः सूते वर्षत्रितयेन तर्णकी तस्याः ।
+    विद्वन् विंशतिवर्षैर्गोरेकस्याश्च सन्ततिं कथय ॥
+  our_reading: >-
+    Subtract the calf's years (3) from the years again and again, separately, while something remains:
+    20 -> 17, 14, 11, 8, 5, 2. These are, in order, the terms (pada) of the 1-fold, 2-fold, 3-fold ... repeated sums
+    (sankalita). The k-fold repeated sum of 1..p is C(p+k, k+1). Add these, add the years, add one:
+    153 + 560 + 1001 + 792 + 210 + 8 + 20 + 1 = 2745.
+  printed_solution_p127: >-
+    17, 14, 11, 8, 5, 2 give 1- to 6-fold sums 153, 560, 1001, 792, 210, 8; total 2724; plus 20 years plus 1
+    gives 2745. Matches the engine term by term. The editor adds that the same follows from the
+    ankapasa (Meru) method, given later.
+  checked: >-
+    The rule equals the recurrence a(n) = a(n-1) + a(n-3), a(0..2) = 1, 2, 3, for every n < 200 (tests),
+    and for n < 40 in Lean (kernel). Singh, Historia Mathematica 12 (1985) discusses Narayana's related
+    samasika-pankti sequences, not this cow problem (literature search); the Bhavana article is a secondary reference.
+
+our_checks:
+  - Folding method (n = 4k): magic and pandiagonal for n = 4, 8, 12, 16, 20 (tests, and Lean for n = 4, 8, 12).
+  - The 8x8 folding square equals N1 of namaste_franklin (with its typo corrected).
+  - Knight's-move rules on the 4x4 torus: the 16 x 4 x 3 x 2 = 384 choices give 384 distinct pandiagonal squares.
+  - Cow rule (13.22) equals a(n) = a(n-1) + a(n-3) for n < 200; 20 years gives 2745.
+  - >-
+    Exhaustive search (tools/count_pandiagonal_4x4.mjs): there are exactly 384 pandiagonal magic squares of
+    order 4, and they are exactly the 384 produced by the knight's-move rules. Narayana's count is right.
+
+odd_order_folding:
+  source: >-
+    Sanskrit as quoted (no verse numbers, no print page) in R. Sridharan and M. D. Srinivas, "Folding method of
+    Narayana Pandita for the construction of samagarbha and visama magic squares", IJHS 47.4 (2012), p. 598
+    (bibliographic reference; no scan distributed).
+  dvivedi1942: >-
+    Located 2026-12-06 in the recorded scan (PDF page = book page + 18): verse 41 on p. 387, verse 42 and example 11
+    (3, 5, 7 cells; sums 24, 90, 238 = siddhah, kha-nanda, gaja-rama-hasta) on p. 388; worked 3x3 and 5x5 on pp. 388-389.
+    Print text of 41-42:
+      पङ्क्तो मूलगुणाख्ये स्तः प्राग्वत् साध्ये तदादिमम् । आदिमायामूर्ध्वपङ्क्तौ मध्यमे कोष्ठके लिखेत् ॥४१॥
+      तदधः क्रमपङ्क्त्यङ्काञ्छिष्टाङ्कानूर्ध्वतः क्रमात् । द्वितीयाद्यच्छादकयोः प्राग्वत् संपुटने भवेत् ॥४२॥
+    The 2012 article reports a longer reading than the 1942 print. The differences require textual review.
+    Also seen: verse 37 (another 4k+2 method) on p. 385; 10x10 and 14x14 examples pp. 384-387.
+  secondary_reading_note: The 2012 article quotes a longer reading; consult p. 598 for the text.
+  example: 7x7 with sum 238 (mula 1..7, para 0..6, factor 10), not pandiagonal (paper p. 599, Figs. 6-7).
+  double_check: Paramanand Singh, Ganita Bharati 24 (2002) 34-98 (ch. XIV translation); Kusuba, PhD Brown 1993.

@@ -25,3 +25,7 @@ jobs:
         run: |
           node tools/verify-axioms.mjs --self-test
           node tools/verify-axioms.mjs
+      - name: Axiom audit of the 187 historical extension declarations
+        run: |
+          node tools/verify-extension-axioms.mjs --self-test
+          node tools/verify-extension-axioms.mjs

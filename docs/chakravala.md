@@ -72,3 +72,7 @@ k_L; if k_L = -1 then k = +1 at step 2L. Simulation before compiling: 2,946 non-
 PellCF.lean (T1), ChakravalaCF.lean (T2), PellMin.lean (T3), compiled and audited: `chakravala_least`.
 PellFundamental.lean: the answer is Mathlib's `Pell.IsFundamental` solution; more fuel gives the same answer.
 Details and numerics: docs/track-a.md. Priority record: docs/priority/chakravala.md.
+
+## v1.1.0 (9 December 2026)
+
+The historical composition shortcut solver, tie-independent counts and universal output agreement are now verified. See [the complete specification, examples and reproducibility record](historical-chakravala.md). Earlier notes above record the chronological v1.0.0 development.

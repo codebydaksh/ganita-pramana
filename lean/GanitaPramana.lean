@@ -22,3 +22,17 @@ import GanitaPramana.PellMin
 import GanitaPramana.PellFundamental
 import GanitaPramana.ChakravalaRuns
 import GanitaPramana.ChakravalaSteps
+import GanitaPramana.ChakravalaShortcut
+import GanitaPramana.ChakravalaVisit
+import GanitaPramana.ChakravalaNormFour
+import GanitaPramana.ChakravalaOddFour
+import GanitaPramana.ChakravalaSmall
+import GanitaPramana.ChakravalaHistorical
+import GanitaPramana.ChakravalaHistoricalAlg
+import GanitaPramana.ChakravalaPrefix
+import GanitaPramana.ChakravalaFuel
+import GanitaPramana.ChakravalaHistExamples
+import GanitaPramana.ChakravalaTieLocal
+import GanitaPramana.ChakravalaTieIndep
+import GanitaPramana.ChakravalaSolveSpec
+import GanitaPramana.ChakravalaSolveTests

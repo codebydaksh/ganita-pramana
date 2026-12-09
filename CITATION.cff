@@ -7,7 +7,7 @@ authors:
     website: "https://github.com/codebydaksh"
 repository-code: "https://github.com/codebydaksh/ganita-pramana"
 license: MIT
-version: "1.0.0"
-doi: "10.5281/zenodo.25005974"
+version: "1.1.0"
+
 date-released: "2026-12-09"
-abstract: "Website and Lean 4 library on Indian mathematics and astronomy. The formalization establishes termination, correctness and fundamentality of the two-sided cyclic chakravala rule without composition shortcuts, for arbitrary admissible best-choice runs, and exact iteration-count bounds. The software licence is MIT; original explanatory material has separate CC BY 4.0 terms."
+abstract: "Website and Lean 4 library on Indian mathematics and astronomy. The formalization establishes termination, correctness and fundamentality of the two-sided cyclic chakravala rule without composition shortcuts, for arbitrary admissible best-choice runs, and exact iteration-count bounds. The historical extension verifies composition shortcuts, tie-independent stopping times and a total executable fundamental-solution solver. The software licence is MIT; original explanatory material has separate CC BY 4.0 terms."

@@ -1,6 +1,6 @@
 # Ganita Pramana
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25005974.svg)](https://doi.org/10.5281/zenodo.25005974)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25005973.svg)](https://doi.org/10.5281/zenodo.25005973)
 
 Ancient Indian mathematics and astronomy: historical source studies, executable
 reconstructions, mathematical formalizations in Lean 4, and numerical comparisons.
@@ -23,7 +23,7 @@ or numerical model has a formal proof. Some modules remain research previews.
 |---|---|---|
 | 1 | Katapayadi decoder and encoder | Implemented; source review continues |
 | 2 | Brahmagupta's arithmetic rules | Implemented; selected Lean theorems |
-| 3 | Chakravala and Pell's equation | Lean termination, correctness, fundamentality, arbitrary best-choice runs and iteration bounds |
+| 3 | Chakravala and Pell's equation | Lean termination, fundamentality, historical composition shortcuts, total solver and tie-independent stopping times |
 | 4 | Narayana Pandita's magic squares and cow sequence | Implemented; selected Lean theorems including the exact count 384 |
 | 5 | Madhava's pi series and corrections | Implemented; selected checks |
 | 6 | Shyenachiti falcon altar | Planned |
@@ -51,6 +51,12 @@ The mathematical foundations are classical. See [prior work](docs/prior-work.md)
 and the [priority record](docs/priority/chakravala.md) for the qualified novelty
 assessment and search limitations.
 
+## Historical Chakravala (v1.1.0)
+
+The historical extension verifies the first positive eligible norm in {±1, ±2, ±4}, all corresponding composition branches, and the fundamental solution for every admissible tie-breaking policy. The total executable `ChakravalaFuel.historicalSolve` uses internal fuel 2n³+1 and rejects invalid inputs. Absolute norms, first eligible times, first positive-unit times and returned pairs are tie-independent. See [the detailed specification and exact examples](docs/historical-chakravala.md).
+
+The classical tie mechanism is already described by Bauval (2014). To our knowledge, this is the first publicly documented end-to-end machine-checked formalization of the two-sided Chakravala algorithm establishing termination and fundamental-solution correctness with historical composition shortcuts and arbitrary admissible multiplier tie-breaking. This is a qualified assessment based on the recorded searches, not proof of absence. The website still demonstrates the ordinary cyclic method; run `lake env lean Demo.lean` from `lean/` for the historical interface.
+
 ## Repository layout
 
 ```text
@@ -75,13 +81,13 @@ lake exe cache get
 lake build
 cd ..
 node tools/verify-axioms.mjs
+node tools/verify-extension-axioms.mjs
 ```
 
 For the website, run `python tools/serve-site.py` from the root
 and open http://127.0.0.1:8001.
 
-The pinned toolchain is Lean 4.35.0 with Mathlib v4.35.0. The combined release build (2,273 jobs), all 17 principal axiom audits and all 80
-JavaScript tests passed locally on 9 December 2026. The 17-declaration audit accepts only `propext`,
+The pinned toolchain is Lean 4.35.0 with Mathlib v4.35.0. The v1.0.0 build (2,273 jobs), 17 principal audits and 80 JavaScript tests passed. The v1.1.0 clean-project rebuild (2,287 jobs) rebuilt all 38 mathematical modules and root with pinned dependency caches, and passed 187 extension plus 17 baseline audits (195 distinct declarations). Both audit scripts accept only `propext`,
 `Classical.choice` and `Quot.sound` (or no axioms); these are standard Lean foundations.
 The numerical comparisons and JavaScript tests supplement, not replace, the Lean proofs.
 
@@ -89,7 +95,9 @@ The numerical comparisons and JavaScript tests supplement, not replace, the Lean
 
 If you use Ganita Pramana in your research, please cite:
 
-codebydaksh. (2026). *Ganita Pramana: ancient Indian mathematics and astronomy, rebuilt and verified* (v1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25005974
+codebydaksh. (2026). *Ganita Pramana: ancient Indian mathematics and astronomy, rebuilt and verified* (v1.1.0) [Computer software]. https://github.com/codebydaksh/ganita-pramana/releases/tag/v1.1.0
+
+Use the version-specific DOI displayed by Zenodo for the corresponding release. The concept DOI covers all versions.
 
 - **Version-specific DOI (v1.0.0):** https://doi.org/10.5281/zenodo.25005974
 - **Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25005973

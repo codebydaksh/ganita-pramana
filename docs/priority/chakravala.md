@@ -39,7 +39,7 @@ This is a formalization of classical mathematics.
 - J. I. Liberati, arXiv:2308.02742 (2023), relevant work on chakravala and continued fractions.
 - H. T. Colebrooke (translator), *Algebra, with Arithmetic and Mensuration* (1817),
   Vīja-gaṇita, §§83–87, printed pp. 175–178. The historical worked example for 61 uses
-  composition shortcuts. The present program instead continues to k = +1.
+  composition shortcuts. The v1.0.0 raw program continues to k = +1; v1.1.0 also verifies the historical shortcuts.
 
 ## Verified baseline (9 December 2026)
 
@@ -53,7 +53,7 @@ The local Lean 4.35.0 / Mathlib v4.35.0 build and the eight principal axiom audi
 The two-sided step correspondence accommodates tied best choices. `ChakravalaRuns.run_fundamental`
 and `runs_agree` extend the result to every admissible raw best-choice run; `ChakravalaSteps.run_count`
 establishes I = T + S, T <= I <= 2T, and T < I if S > 0. Both extension builds and nine axiom audits
-passed locally on 9 December 2026. Historical shortcuts and runtime complexity are not covered.
+passed locally on 9 December 2026. Historical shortcuts and runtime complexity were outside the v1.0.0 baseline.
 
 ## Scope of novelty
 
@@ -67,3 +67,13 @@ Searches through 9 December 2026 covered literature databases, formalization rep
 and publicly indexed discussions. Coverage was not exhaustive: live Zulip, comprehensive
 repository history, institutional projects, dissertations and some archived source contents
 were not fully accessible or systematically searched. See `docs/prior-work.md`.
+
+## Historical extension (9 December 2026)
+
+The v1.1.0 extension covers the first positive eligible state at signed norm ±1, ±2 or ±4, the historical composition formulas, an explicit internal fuel bound, total executable solver, finite prefixes, absolute-norm and stopping-time invariance, and universal equality of the returned fundamental pair. See [historical formalization](../historical-chakravala.md).
+
+Bauval, [arXiv:1406.6809](https://arxiv.org/abs/1406.6809), footnote 6 and §5 (including Proposition 3), is direct classical prior work on absolute-norm invariance and the local twin-step mechanism. Selenius, [Historia Mathematica 2 (1975), 167–184](https://doi.org/10.1016/0315-0860(75)90143-3), explicitly studies the method with bhavana. Colebrooke (1817), §§83–87, is historical evidence for the shortcuts, not a machine-checked transcription. The formal development does not claim these mathematical results as new.
+
+A refreshed indexed search on 9 December 2026 used variants of chakravala/cakravala, Pell, Lean, Coq/Rocq, Isabelle, HOL, Mizar, formal verification, theorem proving, dissertation, grant and project. It checked indexed literature and public repository results, university research pages, CORDIS/NSF/UKRI-targeted searches and conference-indexed material (ITP, CICM and CPP). Eberl's [AFP Continued Fractions](https://isa-afp.org/entries/Continued_Fractions.html) and [Pell](https://isa-afp.org/entries/Pell.html), [Mathlib Pell](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Pell.html), and [Acewicz–Pąk (2017)](https://doi.org/10.15439/2017F314) are substantive adjacent prior work. The institutional [Lean Forward](https://lean-forward.github.io/) project is related to formal number theory generally, not an identified overlapping chakravala result. No exact match for the full historical solver specification was identified. This search is bounded, not exhaustive; live discussions, full repository histories, grant databases and dissertations were not comprehensively inspected. The previously identified Aminev and Stapleton Zenodo records and Aminev repository could not be reopened in this refresh; their earlier scope assessments above are retained as provisional. No unqualified priority claim is made. Publication is justified by the explicit verified contribution, not by proof of absence.
+
+To our knowledge, this is the first publicly documented end-to-end machine-checked formalization of the two-sided Chakravala algorithm establishing termination and fundamental-solution correctness with historical composition shortcuts and arbitrary admissible multiplier tie-breaking. This is a qualified assessment based on the recorded searches, not proof of absence.

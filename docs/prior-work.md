@@ -13,14 +13,13 @@ were not fully checked. "Not found" means not found in these searches, not proof
 | M. Eberl, AFP "Pell's Equation" (2018); "Formalising Continued Fractions (with applications to Pell's equation)", CICM 2026, LNCS 16907, pp. 151–166 (2027 proceedings; online 2026), DOI 10.1007/978-3-032-38214-6_9 | Isabelle/HOL | AFP Continued Fractions (2024) establishes the convergent characterization of fundamental Pell solutions and an executable solver | no chakravala |
 | M. Acewicz, K. Pak, "Pell's Equation", Formalized Mathematics 25(3) (2017), and FedCSIS 2017 | Mizar | existence, infinitude, all solutions powers of the least | no algorithm |
 
-**Scope of the contribution:** To our knowledge, this is the first machine-checked proof that a program
-implementing the two-sided chakravala rule halts and returns the fundamental Pell solution.
+**Scope of the contribution:** A machine-checked proof that a program implementing the two-sided chakravala rule halts and returns the fundamental Pell solution. No unqualified first claim is made.
 The underlying mathematics is classical. Eberl's continued-fraction and Pell formalizations are
 substantial prior work on the mathematical foundations, and Aminev verifies a one-sided variant.
 In addition to the deterministic program, `ChakravalaRuns` verifies fundamentality and normalized
 answer agreement for arbitrary admissible runs, and `ChakravalaSteps` verifies exact transition
 accounting and bounds. These are formalization contributions; no claim is made that the underlying
-classical mathematics is new. Historical composition shortcuts are outside this scope.
+classical mathematics is new. Historical composition shortcuts were outside the v1.0.0 scope; v1.1.0 formalizes them. See [historical formalization](historical-chakravala.md) and [refreshed priority record](priority/chakravala.md).
 
 ## Paper proofs relevant to Track A (minimality)
 - Selenius, Historia Mathematica 2 (1975) 167-184 (free PDF): chakravala as a half-regular best-approximation
@@ -28,7 +27,7 @@ classical mathematics is new. Historical composition shortcuts are outside this 
 - Selenius, Acta Acad. Aboensis 22(2) (1960) and 23(10) (1963): full theory; no free PDF found.
 - Ayyangar, J. Indian Math. Soc. 18 (1929-30) 225-248; Current Science 6 (1938) 602-604; Math. Student 8 (1940)
   159-166; J. Mysore Univ. A 1 (1940-41) 21-32, 97-117 (scans: UKy Ayyangar archive; numbertheory.org/PDFS/aak.pdf).
-- Bauval, arXiv:1406.6809 (2014): halting only, not minimality.
+- Bauval, arXiv:1406.6809 (2014): halting, local tie structure and absolute-norm invariance; not minimality.
 - Matthews, Robertson, White, Math. Comp. 79 (2010) 485-499 (free PDF): nearest-square CF; Lemma 1 and section 5:
   the first period end gives the least +-1 solution.
 - Mitter, HAL hal-04173618 (2023): Proposition 5.12, the solution at the end of the first cycle is fundamental.
@@ -58,3 +57,7 @@ classical mathematics is new. Historical composition shortcuts are outside this 
 ## Still to do before the paper
 - Continue primary-source comparison as needed; Mitter v1, Proposition 5.12, has been inspected.
 - Refresh the literature and formalization priority search before claiming novelty publicly.
+
+## Qualified historical-extension priority
+
+To our knowledge, this is the first publicly documented end-to-end machine-checked formalization of the two-sided Chakravala algorithm establishing termination and fundamental-solution correctness with historical composition shortcuts and arbitrary admissible multiplier tie-breaking. This is a qualified assessment based on the recorded searches, not proof of absence. See the [search limitations and prior work](priority/chakravala.md).

@@ -12,6 +12,9 @@ node_modules/
 /Audit*.lean
 /lean/*.lean
 !/lean/GanitaPramana.lean
+!/lean/AuditExtension.lean
+!/lean/AuditIntegratedBaseline.lean
+!/lean/Demo.lean
 *.log
 *.bak
 *.tmp

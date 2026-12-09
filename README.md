@@ -1,5 +1,7 @@
 # Ganita Pramana
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25005974.svg)](https://doi.org/10.5281/zenodo.25005974)
+
 Ancient Indian mathematics and astronomy: historical source studies, executable
 reconstructions, mathematical formalizations in Lean 4, and numerical comparisons.
 
@@ -82,6 +84,16 @@ The pinned toolchain is Lean 4.35.0 with Mathlib v4.35.0. The combined release b
 JavaScript tests passed locally on 9 December 2026. The 17-declaration audit accepts only `propext`,
 `Classical.choice` and `Quot.sound` (or no axioms); these are standard Lean foundations.
 The numerical comparisons and JavaScript tests supplement, not replace, the Lean proofs.
+
+## Citation
+
+If you use Ganita Pramana in your research, please cite:
+
+codebydaksh. (2026). *Ganita Pramana: ancient Indian mathematics and astronomy, rebuilt and verified* (v1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25005974
+
+- **Version-specific DOI (v1.0.0):** https://doi.org/10.5281/zenodo.25005974
+- **Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25005973
+- **Interactive website:** https://codebydaksh.github.io/ganita-pramana/
 
 ## Licence
 

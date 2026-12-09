@@ -53,7 +53,7 @@ assessment and search limitations.
 
 ## Historical Chakravala (v1.1.0)
 
-The historical extension verifies the first positive eligible norm in {±1, ±2, ±4}, all corresponding composition branches, and the fundamental solution for every admissible tie-breaking policy. The total executable `ChakravalaFuel.historicalSolve` uses internal fuel 2n³+1 and rejects invalid inputs. Absolute norms, first eligible times, first positive-unit times and returned pairs are tie-independent. See [the detailed specification and exact examples](docs/historical-chakravala.md).
+The historical extension verifies the first positive-time state whose signed norm belongs to {±1, ±2, ±4}, all corresponding composition branches, and the fundamental solution for every admissible tie-breaking policy. The total executable `ChakravalaFuel.historicalSolve` uses internal fuel 2n³+1 and rejects invalid inputs. Absolute norms, first eligible times, first positive-unit times and returned pairs are tie-independent. See [the detailed specification and exact examples](docs/historical-chakravala.md).
 
 The classical tie mechanism is already described by Bauval (2014). To our knowledge, this is the first publicly documented end-to-end machine-checked formalization of the two-sided Chakravala algorithm establishing termination and fundamental-solution correctness with historical composition shortcuts and arbitrary admissible multiplier tie-breaking. This is a qualified assessment based on the recorded searches, not proof of absence. The website still demonstrates the ordinary cyclic method; run `lake env lean Demo.lean` from `lean/` for the historical interface.
 
@@ -95,10 +95,11 @@ The numerical comparisons and JavaScript tests supplement, not replace, the Lean
 
 If you use Ganita Pramana in your research, please cite:
 
-codebydaksh. (2026). *Ganita Pramana: ancient Indian mathematics and astronomy, rebuilt and verified* (v1.1.0) [Computer software]. https://github.com/codebydaksh/ganita-pramana/releases/tag/v1.1.0
+codebydaksh. (2026). *Ganita Pramana: ancient Indian mathematics and astronomy, rebuilt and verified* (v1.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25020382
 
 Use the version-specific DOI displayed by Zenodo for the corresponding release. The concept DOI covers all versions.
 
+- **Version-specific DOI (v1.1.0):** https://doi.org/10.5281/zenodo.25020382
 - **Version-specific DOI (v1.0.0):** https://doi.org/10.5281/zenodo.25005974
 - **Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25005973
 - **Interactive website:** https://codebydaksh.github.io/ganita-pramana/

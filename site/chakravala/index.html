@@ -70,7 +70,26 @@ pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;paddi
 <p>The additional total solver <code>historicalSolve</code> stops at the first positive raw state with k = ±1, ±2 or ±4, and returns Mathlib's fundamental Pell solution for every non-square n &gt; 1. It returns none on invalid input. The absolute-norm sequence, the first eligible and first +1 times, and the returned pair are independent of admissible tie-breaking. The classical tie mechanism is due to prior work including Bauval (2014).</p>
 <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>n</th><th>Historical U</th><th>Ordinary T</th><th>Saved transitions</th></tr></thead><tbody><tr><td>5</td><td>1</td><td>2</td><td>1</td></tr><tr><td>13</td><td>3</td><td>6</td><td>3</td></tr><tr><td>21</td><td>1</td><td>4</td><td>3</td></tr><tr><td>61</td><td>2</td><td>14</td><td>12</td></tr></tbody></table></div>
 <p class="note">To our knowledge, no earlier publicly documented end-to-end machine-checked two-sided Chakravala formalization with these historical shortcuts and universal tie-breaking guarantees was identified. The search is not exhaustive; this is not a claim of new classical mathematics.</p>
-<p class="note">Counts hold for every admissible run, include initialization and exclude composition operations. They are not runtime bounds. The interactive table above still runs the ordinary JavaScript method; the historical solver is provided in Lean. <a href="https://github.com/codebydaksh/ganita-pramana/blob/main/docs/historical-chakravala.md">Read the specification, proof references and reproducibility instructions.</a></p>
+<p class="note">Counts hold for every admissible run, include initialization and exclude composition operations. They are not runtime bounds. The interactive table at the top runs the ordinary JavaScript method; the comparison below adds a JavaScript reconstruction of the historical method. The verified historical solver is the Lean interface. <a href="https://github.com/codebydaksh/ganita-pramana/blob/main/docs/historical-chakravala.md">Read the specification, proof references and reproducibility instructions.</a></p>
+</div></section>
+<section class="band" id="compare"><div class="wrap">
+<h2>Compare: historical shortcuts, ordinary cycle, continued fractions</h2>
+<p style="max-width:80ch">All three methods run here in exact whole-number arithmetic (JavaScript BigInt). The raw run starts at (a, b, k) = (1, 0, 1) at time 0. Each later state comes from a positive multiplier m with k dividing a + b·m and |m² − n| least, by the signed step (a, b, k) → ((a·m + n·b)/k, (a + b·m)/k, (m² − n)/k). The <b>historical</b> method stops at the first time U ≥ 1 with k ∈ {+1, −1, +2, −2, +4, −4} and composes. The <b>ordinary</b> method continues to the first time T ≥ 1 with k = +1. The <b>continued fraction</b> of √n reaches its first convergent with p² − n·q² = +1 at stage I.</p>
+<div class="ctl"><label>n (whole number &gt; 1, not a square)<input id="cn" type="text" inputmode="numeric" value="61" class="yr" style="width:16em"></label>
+ <label>tie-break<select id="ctie"><option value="smaller">smaller m</option><option value="larger">larger m</option></select></label>
+ <button id="cgo" aria-pressed="false">Compare</button>
+ <button data-cn="5" aria-pressed="false">5</button><button data-cn="13" aria-pressed="false">13</button><button data-cn="21" aria-pressed="false">21</button><button data-cn="61" aria-pressed="false">61</button><button data-cn="28" aria-pressed="false">28</button><button data-cn="991" aria-pressed="false">991</button></div>
+<div class="panel" style="margin-top:16px" aria-live="polite"><div id="csum"></div></div>
+<div class="panel" style="margin-top:16px"><h3 style="margin-top:0">Raw states up to T <span class="note">(historical run stops at the marked row U)</span></h3><div style="overflow-x:auto"><table class="tbl mono" id="ctbl"><thead><tr><th>t</th><th class="r">m</th><th class="r">a</th><th class="r">b</th><th class="r">k</th><th>admissible class and minimization</th><th></th></tr></thead><tbody></tbody></table></div></div>
+<div class="two" style="margin-top:20px">
+ <div><h3>What is verified, and what is not</h3>
+  <p class="note"><b>Lean-verified mathematics</b> (for every non-square n &gt; 1 and every admissible tie-break): the value at the first eligible time U is the fundamental solution; U ≤ T; U and T and the returned pair do not depend on tie-breaking; U ≤ 2n³ + 1; T ≤ I ≤ 2T. The four rows n = 5, 13, 21, 61 of U and T are kernel-checked for every admissible run.</p>
+  <p class="note"><b>JavaScript reconstruction</b>: this page's code reconstructs the Lean definitions and is tested against those results and against two independent methods in Node. The JavaScript itself is not formally verified.</p>
+  <p class="note"><b>Numerical observations</b>: continued-fraction stage counts (for example I = 2, 10, 6, 22 for n = 5, 13, 21, 61) and any savings computed here for other n are computations, not theorems. Saved transitions T − U count raw Chakravala transitions only; they are not a runtime, complexity or bit-complexity guarantee. Continued-fraction stages are a different counting unit.</p>
+  <p class="note"><b>Historical interpretation</b>: the composition shortcuts follow the reconstruction in the project documentation; this page does not present a verified Sanskrit transcription.</p></div>
+ <div><h3>Why only the first eligible state</h3>
+  <p class="note">The theorem covers the shortcut at the first positive time whose norm is eligible. A norm-four state met later can still give a solution, but not necessarily the least one. For n = 21 the run meets k = +4 at t = 1 and again at t = 3: the cube at t = 1 gives (55, 12), the fundamental solution, while the cube at t = 3 gives 6049² − 21·1320² = 1, a larger solution.</p></div>
+</div>
 </div></section>
 <footer class="band" style="border-top:1px solid var(--rule);font-size:14px;color:var(--soft)"><div class="wrap">Ganita Pramana by codebydaksh. Original code MIT; original text CC BY 4.0. Third-party materials retain their applicable rights.</div></footer>
 <script type="module">
@@ -88,6 +107,48 @@ $('go').addEventListener('click', () => run($('n').value));
 $('n').addEventListener('change', () => run($('n').value));
 document.querySelectorAll('[data-n]').forEach((b) => b.addEventListener('click', () => { $('n').value = b.dataset.n; run(b.dataset.n); }));
 run(61);
+}
+</script>
+<script type="module">
+import { parseN, compare } from '../engine/chakravala-historical.js';
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+// Exact BigInt display; long values are shortened for the table but shown in full in the summary.
+const big = (v, max = 40) => { const s = v.toString(); return s.length <= max ? s : `${s.slice(0, 18)}…${s.slice(-12)} (${s.length} digits)`; };
+const full = (v) => `<span style="overflow-wrap:anywhere">${v.toString()}</span>`;
+const LIMIT = 10n ** 7n; // practical browser limit for arbitrary n; not a mathematical restriction
+function run() {
+  const p = parseN($('cn').value);
+  const tb = document.querySelector('#ctbl tbody');
+  if (!p.ok) { $('csum').textContent = `Invalid input: ${p.reason}. Valid input: a whole number n > 1 that is not a perfect square.`; tb.innerHTML = ''; return; }
+  if (p.n > LIMIT) { $('csum').textContent = `This page runs n up to 10,000,000 in the browser (the Node engine has no such limit).`; tb.innerHTML = ''; return; }
+  let c;
+  try { c = compare(p.n, { tie: $('ctie').value }); } catch (e) { $('csum').textContent = `Error: ${e.message}`; tb.innerHTML = ''; return; }
+  const h = c.historical, n = c.n;
+  const pct = `${c.savingsPercentTimes100 / 100n}.${String(c.savingsPercentTimes100 % 100n).padStart(2, '0')}`;
+  const steps = h.steps.map((s) => `${esc(s.label)}: (${full(s.x)}, ${full(s.y)}), norm ${s.norm}`).join('<br>');
+  $('csum').innerHTML = `<div class="facts">
+   <div>Historical stop U<b>${c.U}</b></div><div>Ordinary stop T<b>${c.T}</b></div>
+   <div>Continued-fraction stage I<b>${c.I}</b></div><div>Saved raw transitions T − U<b>${c.savings} (${pct}% of T)</b></div></div>
+   <p><b>State at U:</b> (a, b, k) = (${full(h.state.a)}, ${full(h.state.b)}, ${h.state.k}); branch <b>${esc(h.branch)}</b>. Composition: ${esc(h.operation)}.${steps ? '<br>' + steps : ''}</p>
+   <p><b>Fundamental pair</b> (x, y) = (${full(h.x)}, ${full(h.y)})</p>
+   <p>Exact check: x² − ${n}·y² = <b>${c.pellHistorical}</b> (historical), <b>${c.pellOrdinary}</b> (ordinary), <b>${c.pellCF}</b> (continued fraction). ${c.agree ? '<span class="ok">All three methods return the same pair.</span>' : '<b>The methods disagree: please report this.</b>'}</p>
+   <p class="note">Ties between two equally good multipliers in this run: ${c.ties}. Counts include the initial transition from (1, 0, 1) and exclude composition operations. The continued fraction of √${n} has period ${c.cf.period}.</p>`;
+  tb.innerHTML = c.ordinary.states.map((s) => {
+    const ch = s.choice;
+    let cond = 'start';
+    if (ch && s.t === 1) cond = `k = 1: every m allowed; m = ${big(ch.m)} minimizes |m² − n| = ${big(ch.candidates[0].dist)}`;
+    else if (ch) cond = `m ≡ ${big(ch.residue)} (mod ${big(ch.K)}); candidates ${ch.candidates.map((x) => `${big(x.m)}→|m²−n| = ${big(x.dist)}`).join(', ')}${ch.tie ? ' <b>tie</b>' : ''}`;
+    const mark = s.t === c.U && s.t === c.T ? 'U = T' : s.t === c.U ? 'U' : s.t === c.T ? 'T' : '';
+    return `<tr${s.t === c.U ? ' style="background:var(--band)"' : ''}><td>${s.t}</td><td class="r">${s.m === null ? '' : big(s.m)}</td><td class="r">${big(s.a)}</td><td class="r">${big(s.b)}</td><td class="r">${s.k}</td><td>${cond}</td><td><b>${mark}</b></td></tr>`;
+  }).join('');
+}
+$('cgo').addEventListener('click', run);
+$('cn').addEventListener('change', run);
+$('ctie').addEventListener('change', run);
+document.querySelectorAll('[data-cn]').forEach((b) => b.addEventListener('click', () => { $('cn').value = b.dataset.cn; run(); }));
+run();
 }
 </script>
 <!-- Cloudflare Web Analytics -->

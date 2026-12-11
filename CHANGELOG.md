@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (NEXT PHASE)
+
+- Interactive comparison on the Chakravala page: historical method with composition shortcuts (stops at the first eligible signed norm U), ordinary two-sided cyclic method (T) and continued fractions (stage I), in exact BigInt arithmetic. Shows states, multipliers, admissibility and minimization evidence, composition branch, Pell checks and raw transition savings T − U.
+- New engine `site/engine/chakravala-historical.js` and tests `tests/chakravala-historical.test.mjs`. JavaScript reconstruction of the Lean definitions; not formally verified. No Lean files changed.
+
 ## v1.1.0 — Historical Chakravala
 
 - Integrates fourteen verified Lean modules (167 additional theorems) without changing the earlier mathematical modules.

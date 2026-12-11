@@ -78,8 +78,11 @@ export function compare(body, years, step = 7.3) {
 
 // ---------------------------------------------------------------- Nilakantha's full system (his own numbers)
 // TS 1.35-38a (Sarma p. 73): corrections (dhruvas) to the mean longitudes at the start of the Kali Yuga.
-// Signs as found by testing against the real sky in 1500 CE: all added, except Mercury's 36' (subtracted,
-// 'shodhya vidah'). Moon's node: subtract the computed node from 360 deg, then add.
+// Signs: all added, except Mercury's 36' (subtracted, 'shodhya vidah'). History: the signs were first chosen by testing
+// against the sky in 1500 CE (a fit of signs); they were later confirmed, unchanged, against R-S Table 1.7 (p. 45).
+// Mercury: the R-S English says 36 "seconds"; the Sanskrit (liptika) and Table 1.7 give minutes, used here.
+// Moon's node: subtract the computed node from 360 deg, then add. Apart from that earlier choice of signs, nothing here
+// was fitted; no further adjustment was made in Sprint 2.
 export const TS_DHRUVA = { sun: 0, moon: 4 + 45 / 60 + 46 / 3600, moonApogee: 119 + 17 / 60 + 5 / 3600, mars: 347 + 47 / 60, mercury: -36 / 60, jupiter: 12 + 10 / 60, venus: 36 + 13 / 60, saturn: 347 + 20 / 60, moonNode: 202 + 20 / 60 };
 // TS 1.40 (Sarma p. 77): apsides (mandocca) in degrees, fixed.
 export const TS_MANDOCCA = { sun: 78, mars: 127, mercury: 220, jupiter: 172, venus: 80, saturn: 240 };

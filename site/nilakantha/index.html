@@ -84,7 +84,7 @@ pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;paddi
   <table class="tbl" id="cmp" style="font-size:14px"><thead><tr><th></th><th class="r">Nīlakaṇṭha</th><th class="r">Traditional</th></tr></thead><tbody></tbody></table>
   <p>No, not by itself. The longitudes come out about equally good, because both schemes carry the planet on the <i>mean</i> Sun: the Earth's own eccentricity (up to 2°) is left out of both, and the planets' circles are nearly the same size in both. What Nīlakaṇṭha changed was the picture: whose motion is whose, how far each planet is from the Sun, and with it the planets' latitudes north and south of the ecliptic, which he says the old scheme got wrong for Mercury and Venus. See below for the latitudes.</p>
   <h2>His own numbers, run in full</h2>
-  <p>The model uses historical constants, with an important interpretive limitation: the epoch-correction signs were selected by comparison against the sky around 1500 CE, not independently established from the printed text. The reported errors are therefore not a fully independent validation of those signs. The mean positions come from his revolution numbers (TS 1.15–19) and his corrections at the start of the Kali Yuga (TS 1.35–38, Sarma p. 73), counted from sunrise at Laṅkā; the apsides are his (TS 1.40: Mercury 220°, Venus 80°); the latitudes use his nodes and greatest latitudes (TS 7.5–6: Mercury 20° and 2°, Venus 60° and 2°), by his rule (TS 7.4b–5): the sine of (manda-corrected planet − node) times the greatest latitude, divided by the śīghra hypotenuse. Against the real sky (60 dates in each year, sidereal longitudes by Lahiri):</p>
+  <p>The model uses historical constants, with a history worth stating: the signs of the epoch corrections were first chosen by comparison with the sky around 1500 CE, and were afterwards confirmed, unchanged, against the printed Table 1.7 of Ramasubramanian &amp; Sriram (2011, p. 45). Apart from that earlier choice of signs, nothing was fitted; no further adjustment was made in Sprint 2. Mercury's correction is −36 minutes: the English translation there says “seconds”, but the Sanskrit (<i>liptikā</i>) and the table give minutes. The mean positions come from his revolution numbers (TS 1.15–19) and his corrections at the start of the Kali Yuga (TS 1.35–38, Sarma p. 73), counted from sunrise at Laṅkā; the apsides are his (TS 1.40: Mercury 220°, Venus 80°); the latitudes use his nodes and greatest latitudes (TS 7.5–6: Mercury 20° and 2°, Venus 60° and 2°), by his rule (TS 7.4b–5): the sine of (manda-corrected planet − node) times the greatest latitude, divided by the śīghra hypotenuse. Against the real sky (60 dates in each year, sidereal longitudes by Lahiri):</p>
   <table class="tbl" style="font-size:14px"><thead><tr><th></th><th class="r">longitude error (RMS)</th><th class="r">latitude error (RMS)</th><th class="r">real latitude (RMS)</th></tr></thead><tbody>
   <tr><td>Mercury, 1450</td><td class="r">2.7°</td><td class="r">0.7°</td><td class="r">2.1°</td></tr>
   <tr><td>Mercury, 1500</td><td class="r">2.8°</td><td class="r">0.7°</td><td class="r">2.1°</td></tr>
@@ -95,13 +95,59 @@ pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;paddi
   </tbody></table>
   <p>His system, from his own numbers alone, puts Venus within about 1–2° and Mercury within about 3° in his own lifetime, and catches about three quarters of the planets' north–south swing. One honest limit: if the latitude is taken instead from the planet's mean position with no manda correction (the older habit), the result is almost the same (Mercury 0.75° against his 0.72°; Venus equal). So the latitude numbers do not by themselves show that his new geometry was better; its gain is consistency, not a measurable improvement here.</p>
 <pre><code>node --test tests/nilakantha.test.mjs</code></pre>
-<pre><code>node --test tests/nilakantha.test.mjs</code></pre>
  </div>
  <div>
   <h2>Tycho, and Kepler</h2>
   <p>Tycho Brahe's model (1588) has all five planets going round the Sun and the Sun going round the Earth. Nīlakaṇṭha's text states this for Mercury and Venus; whether he meant it for the outer planets too is argued from his other writings (his commentary on the Āryabhaṭīya and the Golasāra), which are not read here yet. Kepler's ellipses (1609) are what the "real" line on this page follows.</p>
   <h2>Source</h2>
   <p class="note">K. V. Sarma (ed.), Tantrasaṅgraha of Nīlakaṇṭha Somayājī with Yuktidīpikā and Laghuvivṛti of Śaṅkara, VVRI, Hoshiarpur, 1977: 1.15–19 (pp. 9–10), 1.35–40 (pp. 73–77), 2.68b–79 (pp. 173–179), 7.4b–6 (pp. 321–322), read from the page images. Revolution numbers decoded from the word-numerals in the tests. Interpretation of the geometry follows K. Ramasubramanian, M. D. Srinivas and M. S. Sriram (1994, 2011).</p>
+ </div>
+</div></section>
+
+<section class="band" id="outer"><div class="wrap">
+ <h2>Mars, Jupiter and Saturn (Tantrasaṅgraha 2.60–67, 7.4b–6)</h2>
+ <p style="max-width:78ch">For the outer planets the text keeps the old four-step procedure: half a manda correction, half a śīghra correction, a full manda correction from the mean planet, then a full śīghra correction. The śīghrocca is the mean Sun. One textual point is open: in step 3 the variable manda radius may be computed from the anomaly of step 3 (reading <b>a</b>) or from the mean planet's anomaly (reading <b>b</b>). Both are shown; neither was chosen by comparison with the sky. For Saturn the radius is constant and the readings agree.</p>
+ <div class="ctl" role="group" aria-label="Outer-planet inputs">
+  <label>Input<select id="oMode"><option value="date">date</option><option value="ahar">ahargaṇa</option></select></label>
+  <label>Year<input id="oY" class="yr" type="number" value="1500" step="1"></label>
+  <label>Month<input id="oM" type="number" value="6" min="1" max="12" step="1"></label>
+  <label>Day<input id="oD" type="number" value="21" min="1" max="31" step="1"></label>
+  <label>Ahargaṇa (days)<input id="oA" class="yr" type="number" value="1680548" min="0" max="3000000" step="1"></label>
+  <label>Sine layer<select id="oL" style="width:16em"><option value="H1">H1: historical (TS table, TS 2.2)</option><option value="M">M: modern sine, same trijyā</option></select></label>
+ </div>
+ <p class="note" id="oInfo" aria-live="polite"></p>
+ <div class="panel" style="overflow-x:auto;margin-top:10px"><table class="tbl" style="font-size:14px;min-width:640px"><thead><tr><th>quantity</th><th class="r">Mars</th><th class="r">Jupiter</th><th class="r">Saturn</th></tr></thead><tbody id="oRows"></tbody></table></div>
+ <p class="note">Longitudes are sidereal, in degrees and minutes. P1–P3 and P are the results of the four steps; P3 is the manda-corrected planet that also gives the latitude. The modern reference is computed from JPL's approximate orbital elements (not the Horizons ephemeris), moved to the sidereal zodiac with the Lahiri ayanāṃśa; it is shown only to measure the error. Dates before 15 October 1582 are Julian. The ahargaṇa is counted, as elsewhere on this site, from sunrise at Laṅkā on the Ujjain meridian.</p>
+
+ <div class="two" style="margin-top:28px">
+  <div>
+   <h2>How close, over two-year windows</h2>
+   <p>120 dates, 6.1 days apart, from 1 January 1450, 1500 and 1550; historical sine layer H1. Errors are model minus reference; every longitude difference is wrapped into (−180°, 180°]. “Centred” removes the window's mean error, so it does not depend on any constant offset between the two zodiacs. These are sampled values, not bounds for other dates.</p>
+   <div style="overflow-x:auto"><table class="tbl" id="oVal" style="font-size:13px;min-width:560px"><thead><tr><th></th><th class="r">lon. RMS (a / b)</th><th class="r">lon. max (a)</th><th class="r">centred RMS (a)</th><th class="r">lat. RMS (a)</th><th class="r">lat. max (a)</th><th class="r">a − b RMS / max</th></tr></thead><tbody></tbody></table></div>
+   <p class="note">Full statistics, including the modern layer and the motion over each 6.1-day step: <code>node tools/validate-nilakantha-outer.mjs</code></p>
+  </div>
+  <div>
+   <h2>The sine table behind it</h2>
+   <p>The TS gives a rule for the 24 tabular Rsines (TS 2.3b–5): start from 224′50″ and repeatedly subtract the running Rsine divided by 233½. Run in exact fractions, the rule reproduces every printed value to the second. The last entry is 3437′27″ when printed; the exact value of the rule is about 0.17″ larger; neither equals the trijyā 3438′ used in the formulas.</p>
+   <div style="overflow-x:auto;max-height:420px;overflow-y:auto"><table class="tbl" style="font-size:13px"><thead><tr><th>i</th><th class="r">arc</th><th class="r">exact rule</th><th class="r">printed (R-S Table 2.1)</th><th class="r">rule rounded = printed</th></tr></thead><tbody id="sTab"></tbody></table></div>
+  </div>
+ </div>
+
+ <div class="two" style="margin-top:28px">
+  <div>
+   <h2>A finer rule, shown but not used (TS 2.10–13)</h2>
+   <p>The TS also gives a second-order correction from the nearest tabular point. It is shown here as a forward calculation only. It jumps where the nearest tabular point changes (for example by −0.0458′ at 43.125°), so it is not continuous or monotonic, and the text's matching inverse has not been tested; it is therefore not used for the planets.</p>
+   <div class="ctl"><label>Arc (degrees)<input id="hArc" class="yr" type="number" value="43.125" step="0.001"></label></div>
+   <table class="tbl" style="font-size:14px;margin-top:10px"><tbody id="hRows"></tbody></table>
+  </div>
+  <div>
+   <h2>Sources and limits</h2>
+   <ul class="src note">
+    <li>K. Ramasubramanian and M. S. Sriram, <i>Tantrasaṅgraha of Nīlakaṇṭha Somayājī</i>, Springer/Hindustan Book Agency, 2011: Table 1.7 (p. 45, epoch values), Table 1.8 (p. 46, apsides), TS 2.2–2.14 and Table 2.1 (pp. 53–70, sines), TS 2.60–67 (pp. 119–124, outer planets), TS 7.4b–6 (pp. 391–394, latitudes).</li>
+    <li>Open textual points: the step-3 radius (readings a and b); Saturn's śīghra number 9 is read from the Sanskrit <i>guru-mandayoḥ</i>, where the English names Jupiter and Mars.</li>
+    <li>The numbers are a JavaScript reconstruction, tested against the printed tables; they are not formally verified. The modern reference uses approximate elements valid for a few centuries around 2000; its own error in the fifteenth century is not separated from the model's.</li>
+   </ul>
+  </div>
  </div>
 </div></section>
 <footer class="band" style="border-top:1px solid var(--rule);font-size:14px;color:var(--soft)"><div class="wrap">Ganita Pramana by codebydaksh. Original code MIT; original text CC BY 4.0. Third-party materials retain their applicable rights.</div></footer>
@@ -139,6 +185,96 @@ function draw() {
 $('yr').addEventListener('input', draw); draw();
 const cmp = ['mercury', 'venus'].map((b) => [b, N.compare(b, [1450, 1500, 1550, 1950, 2000])]);
 document.querySelector('#cmp tbody').innerHTML = cmp.map(([b, c]) => `<tr><td>${b === 'mercury' ? 'Mercury' : 'Venus'}, typical error</td><td class="r">${c.nkRms.toFixed(1)}°</td><td class="r">${c.ssRms.toFixed(1)}°</td></tr><tr><td>worst</td><td class="r">${c.nkMax.toFixed(1)}°</td><td class="r">${c.ssMax.toFixed(1)}°</td></tr>`).join('');
+}
+</script>
+<script type="module">
+import * as O from '../engine/nilakantha-outer.js';
+import * as T from '../engine/tantrasangraha-sine.js';
+import { tsAhargana } from '../engine/nilakantha.js';
+import { geocentric, lahiri, jdFromCalendar, jdTTfromUT, calendarFromJD, KALI_JD, UJJAIN_LON } from '../engine/astronomy.js';
+{
+const $ = (id) => document.getElementById(id);
+const dm = (x) => { const v = ((x % 360) + 360) % 360; let d = Math.floor(v), m = Math.round((v - d) * 60); if (m === 60) { d = (d + 1) % 360; m = 0; } return `${d}°${String(m).padStart(2, '0')}′`; };
+const sg = (x, unit = '′', n = 1) => `${x < 0 ? '−' : '+'}${Math.abs(x).toFixed(n)}${unit}`;
+const wrap = (x, y) => { const d = ((((x - y) % 360) + 540) % 360) - 180; return d === -180 ? 180 : d; };
+const BODIES = O.OUTER_BODIES, NAME = { mars: 'Mars', jupiter: 'Jupiter', saturn: 'Saturn' };
+const OFFSET = 0.25 - UJJAIN_LON / 360; // tsAhargana(jd) = jd - (KALI_JD + OFFSET)
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function readInputs() {
+  const mode = $('oMode').value;
+  for (const id of ['oY', 'oM', 'oD']) $(id).disabled = mode !== 'date';
+  $('oA').disabled = mode !== 'ahar';
+  if (mode === 'date') {
+    const y = Math.trunc(+$('oY').value), m = Math.trunc(+$('oM').value), d = Math.trunc(+$('oD').value);
+    if (![y, m, d].every(Number.isFinite) || m < 1 || m > 12 || d < 1 || d > 31) return { error: 'Enter a valid year, month (1–12) and day (1–31).' };
+    const jd = jdFromCalendar(y, m, d); // 00:00 UT
+    const A = tsAhargana(jd, KALI_JD, UJJAIN_LON);
+    if (!(A >= O.AHARGANA_RANGE[0] && A <= O.AHARGANA_RANGE[1])) return { error: `This date is outside the supported range (ahargaṇa 0 to ${O.AHARGANA_RANGE[1].toLocaleString('en')}).` };
+    return { jd, A, label: `${d} ${MON[m - 1]} ${y} (${(y < 1582 || (y === 1582 && (m < 10 || (m === 10 && d < 15)))) ? 'Julian' : 'Gregorian'}), 00:00 UT; ahargaṇa ${A.toFixed(4)} days` };
+  }
+  const A = +$('oA').value;
+  if (!Number.isInteger(A) || A < O.AHARGANA_RANGE[0] || A > O.AHARGANA_RANGE[1]) return { error: `Enter a whole number of days from 0 to ${O.AHARGANA_RANGE[1].toLocaleString('en')}.` };
+  const jd = A + KALI_JD + OFFSET, c = calendarFromJD(jd);
+  return { jd, A, label: `ahargaṇa ${A} (exact mean longitudes) = ${Math.floor(c.d)} ${MON[c.m - 1]} ${c.y}, about ${String(Math.round((c.d % 1) * 24)).padStart(2, '0')}h UT` };
+}
+function drawOuter() {
+  const inp = readInputs(), layer = $('oL').value;
+  if (inp.error) { $('oInfo').textContent = inp.error; $('oRows').innerHTML = ''; return; }
+  $('oInfo').textContent = `${inp.label}. Sine layer ${layer === 'H1' ? 'H1 (historical)' : 'M (modern substitution)'}.`;
+  const tt = jdTTfromUT(inp.jd), ay = lahiri(tt, 'true');
+  const res = BODIES.map((b) => { const both = O.outerBothReadings(b, inp.A, { layer }), g = geocentric(b, tt); return { b, ...both, refLon: g.lon - ay, refLat: g.lat }; });
+  const row = (label, fn, cls = '') => `<tr${cls}><td>${label}</td>${res.map((r) => `<td class="r">${fn(r)}</td>`).join('')}</tr>`;
+  const head = (t) => `<tr><td colspan="4" style="padding-top:14px"><b>${t}</b></td></tr>`;
+  let h = row('mean planet θ₀', (r) => dm(r.a.theta0_deg)) + row('mandocca', (r) => dm(r.a.mandocca_deg)) + row('mean Sun (śīghrocca)', (r) => dm(r.a.sighrocca_deg));
+  for (const k of ['a', 'b']) {
+    h += head(`Reading ${k}: ${k === 'a' ? 'step-3 radius from the step-3 anomaly' : 'step-3 radius from the mean anomaly'}`);
+    h += row('P1, after half manda', (r) => dm(r[k].P1_deg)) + row('P2, after half śīghra', (r) => dm(r[k].P2_deg));
+    h += row('P3, manda-corrected', (r) => dm(r[k].P3_deg)) + row('<b>P, true longitude</b>', (r) => `<b>${dm(r[k].P_deg)}</b>`);
+    h += row('latitude', (r) => sg(r[k].latitude.lat_min, '′'));
+  }
+  h += head('Between the readings');
+  h += row('longitude a − b', (r) => sg(r.longitudeDifference_deg * 60, '′', 2)) + row('latitude a − b', (r) => sg(r.latitudeDifference_deg * 60, '′', 2));
+  h += head('Modern reference (JPL approximate elements, Lahiri)');
+  h += row('longitude', (r) => dm(r.refLon)) + row('latitude', (r) => sg(r.refLat * 60, '′'));
+  h += row('error of P, reading a', (r) => sg(wrap(r.a.P_deg, r.refLon), '°', 2)) + row('error of P, reading b', (r) => sg(wrap(r.b.P_deg, r.refLon), '°', 2));
+  h += row('latitude error, a', (r) => sg(r.a.latitude.lat_deg - r.refLat, '°', 2));
+  $('oRows').innerHTML = h;
+}
+for (const id of ['oMode', 'oY', 'oM', 'oD', 'oA', 'oL']) $(id).addEventListener('input', drawOuter);
+drawOuter();
+
+// sine table: exact rule vs printed
+const ex = T.tsTableExact(), msec = (v) => { const m = Math.floor(v), s = (v - m) * 60; return `${m}′${s.toFixed(3).padStart(6, '0')}″`; };
+$('sTab').innerHTML = T.TS_TABLE_PRINTED.map(([m, s], k) => {
+  const i = k + 1, r = T.toMinSec(ex[i]), same = r[0] === m && r[1] === s;
+  return `<tr><td>${i}</td><td class="r">${(i * 3.75).toFixed(2)}°</td><td class="r">${msec(T.ratToNumber(ex[i]))}</td><td class="r">${m}′${String(s).padStart(2, '0')}″</td><td class="r">${same ? 'yes' : '<b>no</b>'}</td></tr>`;
+}).join('');
+
+// H2 demonstration (forward only)
+function drawH2() {
+  const a = +$('hArc').value;
+  if (!Number.isFinite(a)) { $('hRows').innerHTML = '<tr><td>Enter an arc in degrees.</td></tr>'; return; }
+  const q = ((a % 90) + 90) % 90, mm = q * 60, lo = Math.floor(mm / 225), cell = (v) => `${v.toFixed(4)}′`;
+  let h = `<tr><td>H1 (TS 2.2)</td><td class="r">${cell(T.rsinH1(a))}</td></tr><tr><td>H2 (TS 2.10–13), nearest point</td><td class="r">${cell(T.rsinH2(a))}</td></tr><tr><td>modern, R = 3438′</td><td class="r">${cell(T.rsinM(a))}</td></tr>`;
+  if (lo < 24) h += `<tr><td colspan="2" class="note" style="padding-top:12px">Within this step, for the first-quadrant arc ${q.toFixed(3)}°:</td></tr><tr><td>H2 from point ${lo} (${(lo * 3.75).toFixed(2)}°)</td><td class="r">${cell(T.rsinH2FromPoint(mm, lo))}</td></tr><tr><td>H2 from point ${lo + 1} (${((lo + 1) * 3.75).toFixed(2)}°)</td><td class="r">${cell(T.rsinH2FromPoint(mm, lo + 1))}</td></tr>`;
+  $('hRows').innerHTML = h;
+}
+$('hArc').addEventListener('input', drawH2); drawH2();
+
+// validation summary (computed in the browser from the same engine)
+const rms = (v) => Math.sqrt(v.reduce((s, x) => s + x * x, 0) / v.length), mx = (v) => Math.max(...v.map(Math.abs));
+const rows = [];
+for (const b of BODIES) for (const y0 of [1450, 1500, 1550]) {
+  const ea = [], eb = [], la = [], ab = [];
+  for (let k = 0; k < 120; k++) {
+    const jd = jdFromCalendar(y0, 1, 1) + 6.1 * k, tt = jdTTfromUT(jd), A = tsAhargana(jd, KALI_JD, UJJAIN_LON);
+    const g = geocentric(b, tt), ref = g.lon - lahiri(tt, 'true'), r = O.outerBothReadings(b, A, { layer: 'H1' });
+    ea.push(wrap(r.a.P_deg, ref)); eb.push(wrap(r.b.P_deg, ref)); la.push(r.a.latitude.lat_deg - g.lat); ab.push(r.longitudeDifference_deg);
+  }
+  const m = ea.reduce((s, x) => s + x, 0) / ea.length, f = (x, n = 2) => x.toFixed(n) + '°';
+  rows.push(`<tr><td>${NAME[b]}, ${y0}</td><td class="r">${f(rms(ea))} / ${f(rms(eb))}</td><td class="r">${f(mx(ea))}</td><td class="r">${f(rms(ea.map((x) => x - m)))}</td><td class="r">${f(rms(la))}</td><td class="r">${f(mx(la))}</td><td class="r">${f(rms(ab), 3)} / ${f(mx(ab), 3)}</td></tr>`);
+}
+document.querySelector('#oVal tbody').innerHTML = rows.join('');
 }
 </script>
 <!-- Cloudflare Web Analytics -->
